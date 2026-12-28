@@ -16,8 +16,23 @@ function visible(el: Element): boolean {
   return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== "hidden";
 }
 
+/** The text the page shows, without editors: webmail and chat boxes show typed text as normal page text. */
+function pageText(el: HTMLElement): string {
+  if (el.isContentEditable) return "";
+  if (!el.querySelector("[contenteditable]")) return el.innerText ?? "";
+  let out = "";
+  for (const n of el.childNodes) {
+    if (n instanceof Text) { if (getComputedStyle(el).visibility === "visible") out += n.data; continue; }
+    if (!(n instanceof HTMLElement) || n instanceof HTMLTextAreaElement) continue;
+    const { display } = getComputedStyle(n);
+    if (display === "none") continue;
+    out += /^(inline|contents)/.test(display) && n.tagName !== "BR" ? pageText(n) : `\n${pageText(n)}\n`;
+  }
+  return out;
+}
+
 function read(): PageFeatures {
-  const text = (document.body?.innerText ?? "").slice(0, MAX_TEXT);
+  const text = (document.body ? pageText(document.body) : "").slice(0, MAX_TEXT);
   const fields = [...document.querySelectorAll("input, select, textarea")]
     .filter((e) => !/^(hidden|submit|button|search|checkbox|radio)$/.test(e.getAttribute("type") ?? "") && visible(e))
     .slice(0, 200)
@@ -41,9 +56,9 @@ function read(): PageFeatures {
     } catch {}
   }
 
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("a[href]")].slice(0, 2000);
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("a[href]")].filter((a) => !a.isContentEditable).slice(0, 2000);
   const apkLink = links.find((a) => /\.apk($|\?)/i.test(a.href));
-  const buttons = [...document.querySelectorAll("button, a, input[type=submit]")].slice(0, 500).map((b) => b.textContent ?? "").join("\n");
+  const buttons = [...document.querySelectorAll<HTMLElement>("button, a, input[type=submit]")].filter((b) => !b.isContentEditable).slice(0, 500).map((b) => b.textContent ?? "").join("\n");
   const transfer = match("personalTransfer", text);
   const isShop = Boolean(match("shop", text));
   // Footers and collapsed menus often hold these only as links, which the visible text misses.
@@ -53,7 +68,7 @@ function read(): PageFeatures {
 
   return {
     title: document.title.slice(0, 200),
-    headings: [...document.querySelectorAll("h1")].slice(0, 3).map((h) => h.innerText.slice(0, 150)),
+    headings: [...document.querySelectorAll("h1")].filter((h) => !h.isContentEditable).slice(0, 3).map((h) => h.innerText.slice(0, 150)),
     hasPassword: any(PASSWORD),
     hasOtp: any(OTP),
     hasPin: any(PIN),

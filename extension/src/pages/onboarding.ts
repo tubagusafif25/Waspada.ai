@@ -23,7 +23,8 @@ function two(refused = false) {
     el("p", {}, el("strong", {}, "Yang tidak pernah kami baca: "), "kata sandi, kode OTP, PIN, nomor kartu, dan apa pun yang kamu ketik."),
     el("p", {}, `${NAME} bisa salah. Tetap periksa sebelum membayar.`),
     refused && el("p", { class: "callout amber", role: "alert" }, "Izin belum diberikan, jadi belum ada situs yang diperiksa. Tekan “Setuju dan mulai” lalu pilih “Izinkan”."),
-    button("Setuju dan mulai", "primary", () => void agree()), button("Nanti saja", "link", () => window.close()));
+    button("Setuju dan mulai", "primary", () => void agree()), button("Nanti saja", "link", () => window.close()),
+    el("p", {}, el("a", { href: "privasi.html", target: "_blank" }, "Kebijakan privasi")));
 }
 
 async function agree() {

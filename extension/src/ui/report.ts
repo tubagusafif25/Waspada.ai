@@ -41,3 +41,14 @@ export const LABEL: Record<Verdict, string> = {
   aman: "AMAN",
   "belum-dikenal": "BELUM DIKENAL",
 };
+
+/** What a person sends us about a wrong result. Site name only: a full address or a quote could hold personal data. */
+export function wrongResultText(r: Report, opinion: "aman" | "penipuan", version: string): string {
+  return [
+    `Situs: ${r.host}`,
+    `Hasil JanganAsalKlik: ${LABEL[r.verdict]}`,
+    `Menurut saya: ${opinion}`,
+    `Tanda yang ditemukan: ${r.flags.map((f) => `${f.id} (${f.title})`).join(", ") || "tidak ada"}`,
+    `Versi: ${version}, data OJK ${r.ojkDate}`,
+  ].join("\n");
+}

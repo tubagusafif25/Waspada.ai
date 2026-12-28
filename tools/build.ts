@@ -23,6 +23,7 @@ const html = (name: string, cls: string) => `<!doctype html>
 writeFileSync(`${out}/popup.html`, html("popup", "popup"));
 for (const p of ["warning", "onboarding", "settings"]) writeFileSync(`${out}/${p}.html`, html(p, "full"));
 cpSync(`${src}/ui/style.css`, `${out}/style.css`);
+cpSync("docs/privasi.html", `${out}/privasi.html`); // the same page the store listing links to
 cpSync("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", `${out}/inter.woff2`);
 cpSync("extension/icons", `${out}/icons`, { recursive: true });
 if (existsSync("extension/data/trustpositif/meta.json")) cpSync("extension/data/trustpositif", `${out}/data/trustpositif`, { recursive: true });

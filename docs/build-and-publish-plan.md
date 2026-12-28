@@ -156,7 +156,7 @@ same in the listing, policy, onboarding and behaviour, because mismatches risk r
    and new developers and broad site access make it slower. Contact support after 3 weeks.
 4. If rejected, fix the named point and resubmit, or appeal in the dashboard.
 5. Share the link with 20–50 people you know. There is no tracking, so ask them for wrong verdicts through a
-   "Situs ini aman?" link.
+   "Situs ini aman?" link (built 28 Dec 2026; it opens a prefilled GitHub issue).
 6. Build v0.2. It sends new data, so existing users must see and accept the AI notice first. Update the policy and
    Privacy tab in the same release.
 7. Switch to **Public**. Deferred publishing gives up to 30 days to pick the launch day.

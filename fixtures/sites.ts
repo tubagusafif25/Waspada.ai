@@ -7,5 +7,6 @@ export const sites: Record<string, string> = {
   "dapurbusari.shop": page("Dapur Bu Sari", `<h1>Kue rumahan</h1><p>Brownies Rp45.000</p><button>Pesan sekarang</button><p>Tentang kami: Jl. Contoh 1</p>`),
   "beritaharian.com": page("Pinjol ilegal makin banyak, BCA ingatkan nasabah", `<h1>Pinjol ilegal makin banyak, BCA ingatkan nasabah</h1><p>Penipu menulis "ajukan pinjaman, langsung cair" untuk menarik korban.</p>`),
   "banknusantara.co.id": page("Bank Nusantara", `<h1>Masuk</h1><form><label>Kata sandi<input type="password" name="password"></label></form>`),
+  "catatan.com": page("Catatan", `<h1>Catatan</h1><p style="display:none">Akun kamu akan diblokir</p><p>Sisa <b>2 jam</b> lagi!</p><div id="editor" contenteditable style="min-height:40px"></div><textarea id="area"></textarea>`),
   "berubah.tokolama.shop": page("Toko", `<h1>Toko</h1><script>setTimeout(()=>document.body.insertAdjacentHTML("beforeend","<p>Akun anda akan diblokir. Segera verifikasi akun</p>"),800)</script>`),
 };

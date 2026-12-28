@@ -38,6 +38,7 @@ async function draw() {
     apiKey("webriskKey", "Google Web Risk", "Nama situs yang mencurigakan dikirim ke Google. Butuh akun Google Cloud dengan penagihan aktif, dan bisa berbayar.", (k) => webRisk("example.com", k, { get: async () => undefined, set: sessionCache.set })),
     el("p", {}, el("small", {}, "Google berusaha menjaga datanya akurat, tapi tidak menjamin lengkap atau bebas salah. Situs berbahaya bisa terlewat dan situs aman bisa keliru ditandai.")),
     el("h2", {}, "Datamu"),
+    el("p", {}, el("a", { href: "privasi.html", target: "_blank" }, "Kebijakan privasi")),
     button("Hapus semua data dan cabut izin", "secondary", async () => {
       await chrome.permissions.remove({ origins: ORIGINS }).catch(() => false);
       await chrome.storage.session.clear();

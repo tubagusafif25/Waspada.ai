@@ -53,6 +53,35 @@ try {
       const q = await browser.newPage(); await q.setViewport({ width: 360, height: 600 }); await q.goto(`${base}popup.html?tab=${tab}`); await q.waitForSelector(".verdict");
       await q.screenshot({ path: `${shots}/popup-${short}.png` }); await q.close();
     })));
+  await step("text typed in an editor is not read", async () => {
+    const p = await go("catatan.com"); const first = await until(async () => { const r = await report("catatan.com"); return r?.done && r; }, "first check");
+    for (const id of ["#area", "#editor"]) { await p.click(id); await p.keyboard.type("a"); await p.keyboard.press("Enter"); await p.keyboard.type("Akun anda akan diblokir"); }
+    // A change outside the editor makes the extension read the page again, with the typed text on it.
+    await p.evaluate(() => document.body.insertAdjacentHTML("beforeend", "<button>Checkout</button>"));
+    const r = await until(async () => { const r = await report("catatan.com"); return r?.done && r.run !== first.run && r; }, "second check");
+    // The page's own words around the editor are still read, whatever was typed.
+    assert.match(r.flags.find((f: any) => f.id === "14")?.quote ?? "", /Sisa 2 jam/i); assert.doesNotMatch(JSON.stringify(r), /diblokir/); await p.close();
+  });
+  await step("report a wrong result: shown first, site name only", async () => {
+    const [tab] = await worker.evaluate(async () => Object.entries(await chrome.storage.session.get(null)).filter(([, v]) => (v as { host?: string }).host === "dapurbusari.shop").map(([k]) => k.slice(4)));
+    const p = await browser.newPage(); await p.setViewport({ width: 360, height: 600 }); await p.goto(`${base}popup.html?tab=${tab}`); await p.waitForSelector(".verdict");
+    await p.evaluate(() => { chrome.tabs.create = ((o: { url: string }) => { document.body.dataset.opened = o.url; return Promise.resolve(); }) as any; });
+    await click(p, "Situs ini aman?"); const shown = await p.$eval(".wrong pre", (e) => e.textContent!);
+    assert.match(shown, /Situs: dapurbusari\.shop\n/); assert.doesNotMatch(shown, /http|“/);
+    assert.equal(await p.evaluate(() => document.body.dataset.opened), undefined);
+    await p.screenshot({ path: `${shots}/report.png` });
+    await click(p, "Lapor lewat GitHub"); const u = new URL((await p.evaluate(() => document.body.dataset.opened))!);
+    assert.equal(u.origin + u.pathname, "https://github.com/tubagusafif25/Waspada.ai/issues/new"); assert.equal(u.searchParams.get("body"), shown); await p.close();
+  });
+  await step("privacy policy opens from inside the extension", async () => {
+    const p = await browser.newPage(); await p.setViewport({ width: 1280, height: 860 });
+    for (const from of ["onboarding.html", "settings.html"]) {
+      await p.goto(base + from); await p.waitForSelector("button"); if (from[0] === "o") await click(p, "Lanjut");
+      assert.equal(await p.waitForSelector("a[href='privasi.html']").then((a) => a!.evaluate((e) => (e as HTMLAnchorElement).href)), base + "privasi.html");
+    }
+    await p.goto(base + "privasi.html"); assert.match(await text(p), /Kebijakan Privasi JanganAsalKlik/);
+    await p.screenshot({ path: `${shots}/privasi.png`, fullPage: true }); await p.close();
+  });
   await step("continue anyway, then the reminder and no second warning", async () => {
     const p = (await browser.pages()).find((p) => p.url().includes("warning.html"))!; await p.bringToFront();
     const host = await p.evaluate(() => document.querySelector(".host")!.textContent!);

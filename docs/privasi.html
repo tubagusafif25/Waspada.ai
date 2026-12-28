@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- One file, two places: the build copies it into the extension, and GitHub Pages serves it for the store listing.
+     Keep it in step with consent-and-data.md. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kebijakan Privasi JanganAsalKlik</title>
+<style>
+  body { font: 16px/1.6 Inter, system-ui, sans-serif; color: #192338; background: #fff; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1, h2 { color: #1E2E4F; line-height: 1.3; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  a { color: #1E2E4F; }
+  .box { background: #D9E1F1; border-radius: 12px; padding: 4px 20px; margin: 20px 0; }
+  .muted { color: #31487A; }
+  .table { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border: 1px solid #8FB3E2; }
+  th { background: #D9E1F1; }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Kebijakan Privasi JanganAsalKlik</h1>
+<p class="muted">Berlaku mulai 28 Desember 2026, untuk versi 0.1</p>
+
+<div class="box">
+<p><strong>Singkatnya:</strong> situs yang kamu buka diperiksa di komputermu sendiri. Kami tidak punya server, tidak memasang
+pelacak, dan tidak menerima data tentang situs yang kamu buka, kecuali kamu sendiri mengirim laporan. Untuk sebagian pemeriksaan, nama situsnya saja dikirim ke layanan lain. Semuanya ditulis di
+bawah.</p>
+</div>
+
+<h2>Yang dibaca di komputermu</h2>
+<p>Setelah kamu menekan "Setuju dan mulai" dan memberi izin di Chrome, JanganAsalKlik membaca:</p>
+<ul>
+<li>alamat situs yang kamu buka, dan</li>
+<li>isi halamannya: teks yang tampil, tautan, dan jenis kolom isian (misalnya "ada kolom PIN").</li>
+</ul>
+<p>Ini termasuk teks yang tampil di situs tempat kamu sudah login, misalnya email yang sedang terbuka. Isinya hanya dipakai untuk mencari
+tanda penipuan, dan tidak dikirim ke mana pun.</p>
+<p><strong>Yang tidak pernah dibaca:</strong> apa pun yang kamu ketik (kata sandi, kode OTP, PIN, nomor kartu, pesan), cookie,
+data login, dan riwayat browser. Kalau situsnya sendiri menampilkan lagi tulisanmu di halaman, misalnya pesan chat yang sudah terkirim,
+tulisan itu ikut diperiksa di komputermu seperti teks lain.</p>
+
+<h2>Yang dikirim keluar dari komputermu</h2>
+<div class="table"><table>
+<tr><th>Untuk apa</th><th>Yang dikirim</th><th>Ke mana</th><th>Kapan</th></tr>
+<tr><td>Mengecek umur situs</td><td>Nama domain saja, misalnya <em>contoh.com</em></td><td>Pengelola data domain (RDAP) untuk akhiran alamat itu</td>
+<td>Kalau situsnya belum dikenal dan punya ciri yang perlu dicek, misalnya meminta data penting atau menjual barang</td></tr>
+<tr><td>Google Safe Browsing</td><td>Potongan sidik (hash) dari alamat, bukan alamatnya, dan kunci API milikmu</td><td>Google</td>
+<td><strong>Mati</strong>, kecuali kamu memasukkan kunci API sendiri. Kalau aktif: setiap halaman</td></tr>
+<tr><td>Google Web Risk</td><td>Nama situs, bukan alamat lengkap halamannya, dan kunci API milikmu</td><td>Google</td>
+<td><strong>Mati</strong>, kecuali kamu memasukkan kunci API sendiri. Kalau aktif: situs yang mencurigakan saja</td></tr>
+<tr><td>Melaporkan hasil yang salah</td><td>Laporan yang kamu lihat sendiri sebelum dikirim: nama situs, hasil pemeriksaan, dan tanda yang ditemukan</td>
+<td>Halaman GitHub kami, dan bisa dilihat siapa saja</td><td>Hanya kalau kamu menekan tombolnya</td></tr>
+</table></div>
+<p>Seperti semua sambungan internet, layanan tujuan bisa melihat alamat IP kamu. Pemakaian data oleh Google mengikuti
+<a href="https://policies.google.com/privacy?hl=id">Kebijakan Privasi Google</a>, dan oleh GitHub mengikuti
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">pernyataan privasi GitHub</a>.</p>
+<p>Daftar TrustPositif, OJK, dan Satgas PASTI sudah ada di dalam ekstensi, jadi pengecekannya tidak mengirim apa pun.
+Versi yang dibangun sendiri dari kode sumber juga mengunduh daftar OpenPhish dari GitHub. Alamat yang kamu buka tidak ikut dikirim.</p>
+
+<h2>Yang disimpan di komputermu</h2>
+<ul>
+<li><strong>Pengaturan</strong>, termasuk kunci API kalau kamu mengisinya. Disimpan sampai kamu menghapusnya.</li>
+<li><strong>Umur situs yang pernah dicek</strong>, paling lama 7 hari dan paling banyak 500 situs.</li>
+<li><strong>Hasil pemeriksaan tab yang terbuka</strong>, termasuk alamat halaman dan kutipan pendek yang jadi alasan. Hilang saat Chrome ditutup.</li>
+</ul>
+
+<h2>Yang tidak kami lakukan</h2>
+<ul>
+<li>Tidak menjual atau membagikan datamu.</li>
+<li>Tidak memakai datamu untuk iklan, penilaian kredit, atau keputusan pinjaman.</li>
+<li>Tidak menjalankan kode yang diunduh dari internet.</li>
+</ul>
+
+<h2>Kendali ada di kamu</h2>
+<ul>
+<li><strong>Berhenti sementara:</strong> matikan "Periksa situs otomatis" di Pengaturan.</li>
+<li><strong>Hapus semuanya:</strong> tekan "Hapus semua data dan cabut izin" di Pengaturan, atau hapus ekstensinya dari Chrome.</li>
+</ul>
+<p>Laporan yang sudah kamu kirim ke GitHub tidak ikut terhapus. Kamu bisa meminta kami menghapusnya lewat kontak di bawah.</p>
+
+<h2>Izin Chrome yang dipakai</h2>
+<ul>
+<li><strong>Akses ke situs web:</strong> untuk memeriksa halaman. Baru diminta setelah kamu setuju, dan bisa dicabut kapan saja.</li>
+<li><strong>scripting:</strong> untuk menjalankan pemeriksaan di halaman.</li>
+<li><strong>storage:</strong> untuk menyimpan pengaturan dan hasil di komputermu.</li>
+</ul>
+
+<h2>Penggunaan terbatas (Limited Use)</h2>
+<p>Pemakaian data oleh JanganAsalKlik mengikuti Kebijakan Data Pengguna Chrome Web Store, termasuk persyaratan Penggunaan Terbatas.</p>
+<p lang="en">The use of information received from Google APIs will adhere to the
+<a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the
+<a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use</a> requirements.</p>
+
+<h2>Perubahan</h2>
+<p>Kalau versi baru perlu mengirim data lain, kami akan menjelaskannya di dalam ekstensi dan meminta persetujuanmu lebih dulu.
+Tanggal di atas ikut diperbarui.</p>
+
+<h2>Kontak dan catatan</h2>
+<p>Pertanyaan atau permintaan soal data: <a href="https://github.com/tubagusafif25/Waspada.ai/issues">halaman Issues di GitHub</a>.
+Halaman itu terbuka untuk umum, jadi jangan tulis data pribadi di sana.</p>
+<p>JanganAsalKlik adalah proyek pribadi. Dirancang mengikuti prinsip UU PDP (UU No. 27 Tahun 2022). JanganAsalKlik bisa salah, dan
+tidak berafiliasi dengan OJK, Satgas PASTI, atau Komdigi.</p>
+</main>
+</body>
+</html>

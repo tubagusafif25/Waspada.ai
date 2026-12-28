@@ -4,6 +4,11 @@ declare const __TEST__: boolean;
 /** The product name, in one place. */
 export const NAME = "JanganAsalKlik";
 
+/** Where people report wrong results. Public, and needs a GitHub account. */
+export const ISSUES = "https://github.com/tubagusafif25/Waspada.ai/issues";
+/** Public contact address. While empty, the email button stays hidden. Add it to docs/privasi.html too. */
+export const CONTACT_EMAIL = "";
+
 /** Store build: OpenPhish allows personal use only, so it stays out until they give written permission. */
 export const STORE = __STORE__;
 export const TEST = __TEST__;

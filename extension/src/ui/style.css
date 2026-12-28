@@ -27,10 +27,11 @@ footer { padding:12px 16px 16px; border-top:1px solid var(--line); display:grid;
 .note { display:flex; gap:8px; background:var(--soft); border-radius:8px; padding:10px 12px; font-size:13px; }
 .callout { background:var(--soft); border-radius:8px; padding:12px; margin-bottom:12px; display:grid; gap:8px; text-align:left; } .callout.amber { background:#FCF0D2; color:var(--ink); }
 .full { background:var(--soft); min-height:100vh; display:grid; place-items:center; padding:24px; }
-.card { width:min(640px, calc(100vw - 48px)); background:#fff; border:1px solid var(--line); border-radius:16px; padding:32px; display:grid; gap:14px; } .card.danger { border:2px solid var(--red); text-align:center; }
+.card { width:min(640px, calc(100vw - 48px)); background:#fff; border:1px solid var(--line); border-radius:16px; padding:32px; display:grid; gap:14px; } .card a, .reason a { color:var(--navy); } .card.danger { border:2px solid var(--red); text-align:center; }
 .title { font-size:28px; font-weight:700; line-height:1.25; } .brand { display:flex; gap:8px; justify-content:center; align-items:center; font-weight:600; }
 .card ul:not(.checks) { padding-left:20px; display:grid; gap:8px; } .hero { width:96px; height:96px; border-radius:50%; background:var(--soft); display:grid; place-items:center; }
 .row { display:flex; gap:16px; align-items:center; justify-content:space-between; min-height:44px; cursor:pointer; }
 .field { display:grid; gap:8px; } .field input { min-height:44px; padding:0 12px; border:1px solid var(--off); border-radius:8px; font:inherit; }
 [role=switch] { appearance:none; flex:none; width:44px; height:26px; border-radius:13px; background:var(--off); position:relative; cursor:pointer; margin:0; }
 [role=switch]::after { content:""; position:absolute; inset:3px auto auto 3px; width:20px; height:20px; border-radius:50%; background:#fff; } [role=switch]:checked { background:var(--navy); } [role=switch]:checked::after { left:21px; }
+.wrong pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 14px; background: #fff; border: 1px solid #8FB3E2; border-radius: 8px; padding: 10px 12px; margin: 8px 0; user-select: text; }

@@ -61,9 +61,13 @@ with `Kirim sekali ini` and `Batal`. Nothing is sent without that click.
 | Google Safe Browsing | The first 4 bytes of up to 30 hashes of the address, never the address | Google | Every page, only if the user added a key |
 | Google Web Risk | The site name (`https://host/`), never the full address | Google | Same condition as domain age, only if the user added a key |
 | AI reading | Masked visible text or S&K text, and the domain | Our backend, then the AI provider | AI box ticked and high risk, or the user confirms one request |
+| Report a wrong result ("Situs ini aman?") | Site name, verdict, flag titles, extension version and OJK list date. Shown in full first; never the full address or a quote | GitHub issue form, prefilled. Public once the user submits it | User click |
 | Report a site (first version) | Nothing from us; we open the official report page | aduankonten / IASC | User click |
 
-Never read: values typed in forms, cookies, login data, browser history.
+Never read: values typed in forms, text typed in on-page editors (webmail, chat boxes), cookies, login data, browser history.
+Text a site shows again after it is sent, such as a chat message, is page text and is checked on the device like the rest.
+
+The public version of this section is `docs/privasi.html`. The build copies it into the extension. Change both together.
 
 **Kept on the device:** settings, and domain ages for 7 days (at most 500). Verdicts live in session storage and are gone
 when the browser closes. **Kept on the backend:** the AI result under a hash of domain and text, for 7 days. No page text,

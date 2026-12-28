@@ -1,5 +1,5 @@
 import { getSettings, hasAccess, NAME } from "../sources/config.ts";
-import { banner, button, el, icon, leave, reasons, steps } from "../ui/dom.ts";
+import { banner, button, el, icon, leave, reasons, steps, wrongResult, wrongResultLabel } from "../ui/dom.ts";
 import { tabKey, type Report } from "../ui/report.ts";
 
 const root = document.getElementById("app")!;
@@ -49,6 +49,7 @@ function show(r: Report) {
       frame("Semua alasan", () => show(r), [reasons(r, r.flags)], [])),
     r.failed.length > 0 && note(`Tidak bisa dihubungi: ${r.failed.join(", ")}.`),
     button("Lihat detail pemeriksaan", "link", () => detail(r)),
+    r.done && button(wrongResultLabel(r), "link", () => frame("Laporkan hasil yang salah", () => show(r), [wrongResult(r)], [])),
   ], danger || r.verdict === "hati-hati"
     ? [button("Keluar dari halaman", danger ? "primary" : "secondary", () => void leave().then(() => window.close())),
        button("Lihat langkah selanjutnya", "secondary", () => frame("Langkah selanjutnya", () => show(r), [steps()], []))]

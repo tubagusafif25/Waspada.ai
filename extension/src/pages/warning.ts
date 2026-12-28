@@ -1,5 +1,5 @@
 import { NAME } from "../sources/config.ts";
-import { banner, button, el, leave, reasons, steps } from "../ui/dom.ts";
+import { banner, button, el, leave, reasons, steps, wrongResult, wrongResultLabel } from "../ui/dom.ts";
 import { tabKey, type Report } from "../ui/report.ts";
 
 const root = document.getElementById("app")!;
@@ -20,6 +20,7 @@ function show(r: Report) {
     button("Keluar dari halaman", "primary", () => void quit()),
     !all && r.flags.length > shown.length && button("Lihat alasan lengkap", "link", () => { all = true; show(r); }),
     button("Lihat langkah selanjutnya", "link", () => root.firstElementChild!.replaceChildren(steps(), button("Kembali", "secondary", () => show(r)), button("Keluar dari halaman", "primary", () => void quit()))),
+    button(wrongResultLabel(r), "link", () => root.firstElementChild!.replaceChildren(el("h1", { class: "title" }, "Laporkan hasil yang salah"), wrongResult(r), button("Kembali", "secondary", () => show(r)))),
     button("Tetap lanjut (berisiko)", "link", () => void chrome.runtime.sendMessage({ type: "allow", tab, domain: r.domain }).then(() => location.replace(r.url)))));
 }
 

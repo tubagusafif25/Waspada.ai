@@ -1,5 +1,6 @@
 import { oddCharacters } from "../engine/url.ts";
-import { headline, LABEL, type Report } from "./report.ts";
+import { CONTACT_EMAIL, ISSUES } from "../sources/config.ts";
+import { headline, LABEL, wrongResultText, type Report } from "./report.ts";
 import type { Flag, Verdict } from "../engine/types.ts";
 
 type Child = Node | string | null | undefined | false;
@@ -83,6 +84,25 @@ export async function leave(tabId?: number) {
 export const IASC = "https://iasc.ojk.go.id/";
 export const ADUAN = "https://aduankonten.id/";
 export const open = (url: string) => void chrome.tabs.create({ url });
+
+const warned = (r: Report) => r.verdict === "bahaya" || r.verdict === "hati-hati";
+export const wrongResultLabel = (r: Report) => (warned(r) ? "Situs ini aman? Beri tahu kami" : "Situs ini penipuan? Beri tahu kami");
+
+/** Shows the exact report first. Nothing leaves the computer until the person presses a send button. */
+export function wrongResult(r: Report): HTMLElement {
+  const text = wrongResultText(r, warned(r) ? "aman" : "penipuan", chrome.runtime.getManifest().version);
+  const subject = `Hasil salah: ${r.host}`;
+  const status = el("p", { role: "status" });
+  const query = (a: string, b: string) => `${a}=${encodeURIComponent(subject)}&${b}=${encodeURIComponent(text)}`;
+  return el("div", { class: "wrong" },
+    el("p", {}, "Kami bisa salah, dan laporanmu membantu memperbaikinya. Ini yang akan dikirim:"),
+    el("pre", {}, text),
+    CONTACT_EMAIL && button("Kirim lewat email", "secondary", () => open(`mailto:${CONTACT_EMAIL}?${query("subject", "body")}`), true),
+    button("Lapor lewat GitHub", "secondary", () => open(`${ISSUES}/new?${query("title", "body")}`), true),
+    el("p", {}, el("small", {}, "Butuh akun GitHub. Laporan di sana bisa dilihat siapa saja.")),
+    button("Salin laporan", "link", () => void navigator.clipboard.writeText(text).then(() => { status.textContent = "Laporan disalin."; }, () => { status.textContent = "Tidak bisa menyalin. Pilih teksnya lalu salin sendiri."; })),
+    status);
+}
 
 export function steps(): HTMLElement {
   return el("div", {},
