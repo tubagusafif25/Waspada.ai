@@ -1,0 +1,43 @@
+import type { OjkStatus } from "../engine/flags.ts";
+import type { Flag, SourceId, SourceResult, Verdict } from "../engine/types.ts";
+import type { LookalikeKind } from "../engine/url.ts";
+
+/** The result for one tab, kept in session storage and gone when the browser closes. */
+export interface Report {
+  run: string;
+  url: string;
+  host: string;
+  domain: string;
+  /** False while network checks are still running. */
+  done: boolean;
+  verdict: Verdict;
+  flags: Flag[];
+  ojk: OjkStatus;
+  ojkDate: string | null;
+  failed: string[];
+  verified?: string;
+  official?: { name: string; domain: string; kind: LookalikeKind };
+  sources: Partial<Record<SourceId, SourceResult>>;
+}
+
+export const tabKey = (id: number) => "tab:" + id;
+
+/** One sentence: what could go wrong and what to do. */
+export function headline(r: Report): string {
+  const has = (...ids: string[]) => r.flags.some((f) => ids.includes(f.id) && f.weight !== "weak");
+  if (r.verdict === "aman") return `Ini alamat resmi ${r.verified}.`;
+  if (r.verdict === "belum-dikenal") return "Kami belum mengenal situs ini. Tidak ada tanda bahaya yang kami temukan, tapi tetap periksa sebelum bayar atau login.";
+  if (r.verdict === "hati-hati") return "Ada yang perlu dicek. Jangan buru-buru bayar atau isi data.";
+  if (has("8") || (has("2", "3", "10") && !has("12"))) return "Data dan uangmu bisa dicuri. Jangan isi apa pun di sini.";
+  if (has("18")) return "Pemberi pinjaman ini tidak terdaftar di OJK. Jangan kirim datamu.";
+  if (has("11")) return "Jangan pasang aplikasi dari situs ini.";
+  if (r.flags[0]?.credit) return "Situs ini kemungkinan berbahaya. Sebaiknya tinggalkan.";
+  return "Banyak tanda penipuan. Jangan bayar di sini.";
+}
+
+export const LABEL: Record<Verdict, string> = {
+  bahaya: "BAHAYA",
+  "hati-hati": "HATI-HATI",
+  aman: "AMAN",
+  "belum-dikenal": "BELUM DIKENAL",
+};

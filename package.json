@@ -1,0 +1,30 @@
+{
+  "name": "janganasalklik",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.ts",
+    "build:store": "node tools/build.ts --store",
+    "build:test": "node tools/build.ts --test",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\"",
+    "test:browser": "node tools/build.ts --test && node tests/browser.ts",
+    "lists": "node tools/lists.ts",
+    "lists:trustpositif": "node tools/trustpositif.ts",
+    "lists:rdap": "node tools/rdap.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "pdfjs-dist": "^6.5.438",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "punycode": "^2.3.1",
+    "tldts": "^7.6.10"
+  }
+}

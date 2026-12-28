@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.zip
+.env*
+# Big or third-party source files: rebuild them with the tools in tools/
+data/source/*
+!data/source/README.md
+extension/data/trustpositif/

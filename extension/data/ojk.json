@@ -1,0 +1,664 @@
+{
+ "as_of": "14 Agustus 2026",
+ "checked_on": "2026-12-28",
+ "entries": [
+  {
+   "name": "PT Pasar Dana Pinjaman",
+   "brand": "Danamas",
+   "domains": [
+    "danamas.co.id"
+   ]
+  },
+  {
+   "name": "PT Amartha Mikro Fintek",
+   "brand": "Amartha",
+   "domains": [
+    "amartha.com"
+   ]
+  },
+  {
+   "name": "PT Indo Fin Tek",
+   "brand": "Dompet Kilat",
+   "domains": [
+    "dompetkilat.co.id"
+   ]
+  },
+  {
+   "name": "PT Creative Mobile Adventure",
+   "brand": "Boost",
+   "domains": [
+    "myboost.co.id"
+   ]
+  },
+  {
+   "name": "PT Toko Modal Mitra Usaha",
+   "brand": "Tokomodal",
+   "domains": [
+    "tokomodal.co.id"
+   ]
+  },
+  {
+   "name": "PT Mitrausaha Indonesia Grup",
+   "brand": "Modalku",
+   "domains": [
+    "modalku.co.id"
+   ]
+  },
+  {
+   "name": "PT Pendanaan Teknologi Nusa",
+   "brand": "KTA Kilat",
+   "domains": [
+    "pendanaan.com"
+   ]
+  },
+  {
+   "name": "PT Kredit Pintar Indonesia",
+   "brand": "Kredit Pintar",
+   "domains": [
+    "kreditpintar.com"
+   ]
+  },
+  {
+   "name": "PT Oriente Mas Sejahtera",
+   "brand": "Finmas",
+   "domains": [
+    "finmas.co.id"
+   ]
+  },
+  {
+   "name": "PT Aman Cermat Cepat",
+   "brand": "KlikA2C",
+   "domains": [
+    "klika2c.co.id"
+   ]
+  },
+  {
+   "name": "PT Akseleran Keuangan Inklusif Indonesia",
+   "brand": "Akseleran",
+   "domains": [
+    "akseleran.co.id"
+   ]
+  },
+  {
+   "name": "PT Ammana Fintek Syariah",
+   "brand": "Ammana",
+   "domains": [
+    "ammana.id"
+   ]
+  },
+  {
+   "name": "PT Dana Pinjaman Inklusif",
+   "brand": "PinjamanGo",
+   "domains": [
+    "pinjamango.co.id"
+   ]
+  },
+  {
+   "name": "PT Lunaria Annua Teknologi",
+   "brand": "KoinP2P",
+   "domains": [
+    "koinp2p.com"
+   ]
+  },
+  {
+   "name": "PT Pohon Dana Indonesia",
+   "brand": "Pohondana",
+   "domains": [
+    "pohondana.id"
+   ]
+  },
+  {
+   "name": "PT Mekar InvestamaTeknologi",
+   "brand": "Mekar",
+   "domains": [
+    "mekar.id"
+   ]
+  },
+  {
+   "name": "PT Pembiayaan Digital Indonesia",
+   "brand": "AdaKami",
+   "domains": [
+    "adakami.id"
+   ]
+  },
+  {
+   "name": "PT Esta Kapital Fintek",
+   "brand": "Esta Kapital",
+   "domains": [
+    "estakapital.co.id"
+   ]
+  },
+  {
+   "name": "PT Tri Digi Fin",
+   "brand": "KreditPro",
+   "domains": [
+    "kreditpro.id"
+   ]
+  },
+  {
+   "name": "PT Fintegra Homido Indonesia",
+   "brand": "FINTAG",
+   "domains": [
+    "fintag.id"
+   ]
+  },
+  {
+   "name": "PT Kredit Utama Fintech Indonesia",
+   "brand": "RupiahCepat",
+   "domains": [
+    "rupiahcepat.co.id"
+   ]
+  },
+  {
+   "name": "PT Mediator Komunitas Indonesia",
+   "brand": "Crowdo",
+   "domains": [
+    "crowdo.co.id"
+   ]
+  },
+  {
+   "name": "PT Artha Dana Teknologi",
+   "brand": "Indodana",
+   "domains": [
+    "indodanafintech.id"
+   ]
+  },
+  {
+   "name": "PT JULO Teknologi Finansial",
+   "brand": "JULO",
+   "domains": [
+    "julo.co.id"
+   ]
+  },
+  {
+   "name": "PT Progo Puncak Group",
+   "brand": "Pinjamin",
+   "domains": [
+    "pinjamwinwin.com"
+   ]
+  },
+  {
+   "name": "PT Pindar Berbagi Bersama",
+   "brand": "DanaKredi",
+   "domains": [
+    "danakredi.com"
+   ]
+  },
+  {
+   "name": "PT Indonusa Bara Sejahtera",
+   "brand": "OVO Finansial",
+   "domains": [
+    "ovofinansial.com"
+   ]
+  },
+  {
+   "name": "PT Finansial Integrasi Teknologi",
+   "brand": "PinjamModal",
+   "domains": [
+    "pinjammodal.id"
+   ]
+  },
+  {
+   "name": "PT Alami Fintek Sharia",
+   "brand": "Alami",
+   "domains": [
+    "alamisharia.co.id"
+   ]
+  },
+  {
+   "name": "PT Simplefi Teknologi Indonesia",
+   "brand": "AwanTunai",
+   "domains": [
+    "awantunai.co.id"
+   ]
+  },
+  {
+   "name": "PT Dana Kini Indonesia",
+   "brand": "BantuFazz",
+   "domains": [
+    "bantufazz.id"
+   ]
+  },
+  {
+   "name": "PT Abadi Sejahtera Finansindo",
+   "brand": "Singa",
+   "domains": [
+    "singa.id"
+   ]
+  },
+  {
+   "name": "PT Intekno Raya",
+   "brand": "Danamerdeka",
+   "domains": [
+    "danamerdeka.co.id"
+   ]
+  },
+  {
+   "name": "PT Indonesia Fintopia Technology",
+   "brand": "Easycash",
+   "domains": [
+    "easycash.id"
+   ]
+  },
+  {
+   "name": "PT Kuaikuai Tech Indonesia",
+   "brand": "Pinjamyuk",
+   "domains": [
+    "pinjamyuk.co.id"
+   ]
+  },
+  {
+   "name": "PT Rezeki Bersama Teknologi",
+   "brand": "Finplus",
+   "domains": [
+    "finplus.co.id"
+   ]
+  },
+  {
+   "name": "PT Uangme Fintek Indonesia",
+   "brand": "Uangme",
+   "domains": [
+    "uangme.id"
+   ]
+  },
+  {
+   "name": "PT Stanford Teknologi Indonesia",
+   "brand": "PinjamDuit",
+   "domains": [
+    "pinjamduit.co.id"
+   ]
+  },
+  {
+   "name": "PT Dana Syariah Indonesia",
+   "brand": "DANA SYARIAH",
+   "domains": [
+    "danasyariah.id"
+   ]
+  },
+  {
+   "name": "PT Berdayakan Usaha Indonesia",
+   "brand": "BATUMBU",
+   "domains": [
+    "batumbu.id"
+   ]
+  },
+  {
+   "name": "PT Artha Permata Makmur",
+   "brand": "Cashcepat",
+   "domains": [
+    "cashcepat.id"
+   ]
+  },
+  {
+   "name": "PT Pinjaman Kemakmuran Rakyat",
+   "brand": "klikUMKM",
+   "domains": [
+    "klikumkm.co.id"
+   ]
+  },
+  {
+   "name": "PT Kredit Plus Teknologi",
+   "brand": "Pinjam Gampang",
+   "domains": [
+    "kreditplusteknologi.id"
+   ]
+  },
+  {
+   "name": "PT Cicil Solusi Mitra Teknologi",
+   "brand": "cicil",
+   "domains": [
+    "cicil.co.id"
+   ]
+  },
+  {
+   "name": "PT Lumbung Dana Indonesia",
+   "brand": "RpDana",
+   "domains": [
+    "rpdana.co.id"
+   ]
+  },
+  {
+   "name": "PT Inovasi Terdepan Nusantara",
+   "brand": "KrediOne",
+   "domains": [
+    "360kredi.id"
+   ]
+  },
+  {
+   "name": "PT Kreditku Teknologi Indonesia",
+   "brand": "Kredinesia",
+   "domains": [
+    "kredinesia.id"
+   ]
+  },
+  {
+   "name": "PT Pinduit Teknologi Indonesia",
+   "brand": "Pintek",
+   "domains": [
+    "pintek.id"
+   ]
+  },
+  {
+   "name": "PT Modal Rakyat Indonesia",
+   "brand": "ModalRakyat",
+   "domains": [
+    "modalrakyat.id"
+   ]
+  },
+  {
+   "name": "PT Anugerah Digital Indonesia",
+   "brand": "SOLUSIKU",
+   "domains": [
+    "solusi-ku.id"
+   ]
+  },
+  {
+   "name": "PT Idana Solusi Sejahtera",
+   "brand": "Cairin",
+   "domains": [
+    "cairin.id"
+   ]
+  },
+  {
+   "name": "PT Trust Teknologi Finansial",
+   "brand": "Danaku",
+   "domains": [
+    "danaku.id"
+   ]
+  },
+  {
+   "name": "PT Harapan Fintech Indonesia",
+   "brand": "KLIK KAMI",
+   "domains": [
+    "klikkami.co.id"
+   ]
+  },
+  {
+   "name": "PT Duha Madani Syariah",
+   "brand": "Duha SYARIAH",
+   "domains": [
+    "duhasyariah.com"
+   ]
+  },
+  {
+   "name": "PT Sol Mitra Fintec",
+   "brand": "Invoila",
+   "domains": [
+    "invoila.co.id"
+   ]
+  },
+  {
+   "name": "PT Satustop Finansial Solusi",
+   "brand": "Sanders One Stop Solution",
+   "domains": [
+    "sanders.co.id"
+   ]
+  },
+  {
+   "name": "PT Dana Bagus Indonesia",
+   "brand": "DanaBagus",
+   "domains": [
+    "danabagus.id"
+   ]
+  },
+  {
+   "name": "PT Teknologi Merlin Sejahtera",
+   "brand": "UKU",
+   "domains": [
+    "ukuindo.com"
+   ]
+  },
+  {
+   "name": "PT Fintek Digital Indonesia",
+   "brand": "KREDITO",
+   "domains": [
+    "kredito.id"
+   ]
+  },
+  {
+   "name": "PT Info Tekno Siaga",
+   "brand": "AdaPundi",
+   "domains": [
+    "adapundi.com"
+   ]
+  },
+  {
+   "name": "PT Lentera Dana Nusantara",
+   "brand": "Lentera Dana Nusantara",
+   "domains": [
+    "lenteradana.co.id"
+   ]
+  },
+  {
+   "name": "PT Solusi Teknologi Finansial",
+   "brand": "Modal Nasional",
+   "domains": [
+    "modalnasional.co.id"
+   ]
+  },
+  {
+   "name": "PT Komunal Finansial Indonesia",
+   "brand": "Komunal",
+   "domains": [
+    "komunal.co.id"
+   ]
+  },
+  {
+   "name": "PT Cerita Teknologi Indonesia",
+   "brand": "Restock.ID",
+   "domains": [
+    "restock.id"
+   ]
+  },
+  {
+   "name": "PT Grha Dana Bersama",
+   "brand": "Avantee",
+   "domains": [
+    "avantee.co.id"
+   ]
+  },
+  {
+   "name": "PT Gradana Teknoruci Indonesia",
+   "brand": "Gradana",
+   "domains": [
+    "gradana.co.id"
+   ]
+  },
+  {
+   "name": "PT Inclusive Finance Group",
+   "brand": "Danacita",
+   "domains": [
+    "danacita.co.id"
+   ]
+  },
+  {
+   "name": "PT IKI Karunia Indonesia",
+   "brand": "Pijar",
+   "domains": [
+    "pijar.com"
+   ]
+  },
+  {
+   "name": "PT Finansia Aira Teknologi",
+   "brand": "Ivoji",
+   "domains": [
+    "ivoji.id"
+   ]
+  },
+  {
+   "name": "PT Bursa Akselerasi Indonesia",
+   "brand": "Indofund.id",
+   "domains": [
+    "indofund.id"
+   ]
+  },
+  {
+   "name": "PT LinkAja Modalin Nusantara",
+   "brand": "iGrow",
+   "domains": [
+    "igrow.asia"
+   ]
+  },
+  {
+   "name": "PT Adiwisista Finansial Teknologi",
+   "brand": "Danai.id",
+   "domains": [
+    "danai.id"
+   ]
+  },
+  {
+   "name": "PT Fidac Inovasi Teknologi",
+   "brand": "DUMI",
+   "domains": [
+    "minjem.com"
+   ]
+  },
+  {
+   "name": "PT Lampung Berkah Finansial Teknologi",
+   "brand": "LAHAN SIKAM",
+   "domains": [
+    "lahansikam.co.id"
+   ]
+  },
+  {
+   "name": "PT Qazwa Mitra Hasanah",
+   "brand": "qazwa.id",
+   "domains": [
+    "qazwa.id"
+   ]
+  },
+  {
+   "name": "PT KrediFazz Digital Indonesia",
+   "brand": "KrediFazz",
+   "domains": [
+    "kredifazz.id"
+   ]
+  },
+  {
+   "name": "PT Doeku Peduli Indonesia",
+   "brand": "KreditOK",
+   "domains": [
+    "kreditok.id"
+   ]
+  },
+  {
+   "name": "PT Aktivaku Investama Teknologi",
+   "brand": "Aktivaku",
+   "domains": [
+    "aktivaku.com"
+   ]
+  },
+  {
+   "name": "PT Mulia Inovasi Digital",
+   "brand": "Danain",
+   "domains": [
+    "danain.co.id"
+   ]
+  },
+  {
+   "name": "PT Indosaku Digital Teknologi",
+   "brand": "Indosaku",
+   "domains": [
+    "indosaku.id"
+   ]
+  },
+  {
+   "name": "PT Fintech Bina Bangsa",
+   "brand": "EDUFUND",
+   "domains": [
+    "edufund.co.id"
+   ]
+  },
+  {
+   "name": "PT Kreasi Anak Indonesia",
+   "brand": "GandengTangan",
+   "domains": [
+    "gandengtangan.co.id"
+   ]
+  },
+  {
+   "name": "PT Piranti Alphabet Perkasa",
+   "brand": "PAPITUPI SYARIAH",
+   "domains": [
+    "papitupisyariah.com"
+   ]
+  },
+  {
+   "name": "PT Smartec Teknologi Indonesia",
+   "brand": "BantuSaku",
+   "domains": [
+    "bantusaku.id"
+   ]
+  },
+  {
+   "name": "PT Digital Micro Indonesia",
+   "brand": "danabijak",
+   "domains": [
+    "danabijak.com"
+   ]
+  },
+  {
+   "name": "PT Solid Fintek Indonesia",
+   "brand": "AdaModal",
+   "domains": [
+    "adamodal.co.id"
+   ]
+  },
+  {
+   "name": "PT Sejahtera Sama Kita",
+   "brand": "SamaKita",
+   "domains": [
+    "samakita.co.id"
+   ]
+  },
+  {
+   "name": "PT Kawan Cicil Teknologi Utama",
+   "brand": "KawanCicil",
+   "domains": [
+    "kawancicil.co.id"
+   ]
+  },
+  {
+   "name": "PT Klikcair Magga Jaya",
+   "brand": "KlikCair",
+   "domains": [
+    "klikcair.com"
+   ]
+  },
+  {
+   "name": "PT Ethis Fintek Indonesia",
+   "brand": "ETHIS",
+   "domains": [
+    "ethis.co.id"
+   ]
+  },
+  {
+   "name": "PT Sahabat Mikro Fintek",
+   "brand": "SAMIR",
+   "domains": [
+    "samir.co.id"
+   ]
+  },
+  {
+   "name": "PT Plus Ultra Abadi",
+   "brand": "UATAS",
+   "domains": [
+    "uatas.id"
+   ]
+  },
+  {
+   "name": "PT Pintar Inovasi Digital",
+   "brand": "Asetku",
+   "domains": [
+    "asetku.co.id"
+   ]
+  },
+  {
+   "name": "PT Mapan Global Reksa",
+   "brand": "Findaya",
+   "domains": [
+    "findaya.co.id"
+   ]
+  }
+ ]
+}

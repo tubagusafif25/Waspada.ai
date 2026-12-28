@@ -1,0 +1,73 @@
+# Legitimate sites for the false-alarm check (node tests/real-sites.ts). One group per [name].
+# umum: well-known organisations. umkm: small shops found by web search on 28 Dec 2026, picked by hand from the results
+# but not vetted one by one, so read the page title before treating a warning as wrong.
+# Don't remove a site because it gets a warning. Remove it only when it is dead or turns out not to be legitimate.
+
+[umum]
+kompas.com detik.com cnnindonesia.com cnbcindonesia.com liputan6.com kontan.co.id idntimes.com
+
+antaranews.com okezone.com sindonews.com suara.com merdeka.com viva.co.id
+medcom.id beritasatu.com jpnn.com hipwee.com fimela.com popmama.com bola.com
+bca.co.id klikbca.com cimbniaga.co.id
+seabank.co.id bankmega.com panin.co.id maybank.co.id bankmuamalat.co.id bankjatim.co.id
+ovo.id gopay.co.id linkaja.id doku.com midtrans.com pluang.com
+prudential.co.id axa.co.id bcalife.co.id
+shopee.co.id lazada.co.id bukalapak.com bhinneka.com zalora.co.id sociolla.com ruparupa.com erafone.com
+jakartanotebook.com berrybenka.com cottonink.co.id gramedia.com periplus.com ikea.co.id
+matahari.com eraspace.com ibox.co.id orami.co.id wardahbeauty.com avoskinbeauty.com
+somethinc.com erigostore.co.id bro.do mizanstore.com ralali.com alfamart.co.id alfagift.id olx.co.id
+kai.id traveloka.com lionair.co.id bluebirdgroup.com gojek.com grab.com/id
+jne.co.id jet.co.id sicepat.com anteraja.id ninjaxpress.co posindonesia.co.id paxel.co lionparcel.com deliveree.com/id
+telkomsel.com indihome.co.id xl.co.id smartfren.com telkom.co.id biznetgio.com myrepublic.co.id
+pertamina.com mypertamina.id pegadaian.co.id
+pajak.go.id bpjs-kesehatan.go.id bpjsketenagakerjaan.go.id jakarta.go.id indonesia.go.id ojk.go.id komdigi.go.id
+kemkes.go.id bps.go.id polri.go.id kpk.go.id
+jatimprov.go.id surabaya.go.id bandung.go.id oss.go.id pom.go.id
+its.ac.id ugm.ac.id unair.ac.id undip.ac.id binus.ac.id telkomuniversity.ac.id ipb.ac.id
+halodoc.com alodokter.com klikdokter.com k24klik.com siloamhospitals.com kimiafarma.co.id
+ruangguru.com dicoding.com niagahoster.co.id domainesia.com rumahweb.com jagoanhosting.com
+kalibrr.com kitalulus.com rumah123.com mamikos.com oto.com carsome.id
+cermati.com lifepal.co.id akulaku.com kredivo.com investree.id
+dompetdhuafa.org rumahzakat.org baznas.go.id cekrekening.id
+kemenag.go.id brin.go.id bappenas.go.id atrbpn.go.id kemendag.go.id kemenperin.go.id jogjaprov.go.id semarangkota.go.id
+uii.ac.id umy.ac.id uns.ac.id uny.ac.id upi.edu unhas.ac.id usu.ac.id gunadarma.ac.id
+narasi.tv kapanlagi.com brilio.net mojok.co cgv.id 21cineplex.com indofood.com unilever.co.id toyota.astra.co.id astra-honda.com
+yamaha-motor.co.id loket.com
+wikipedia.org github.com wordpress.com
+
+[umkm]
+thebatik.co.id sarikenongo.com kainbatiktulislasem.com batiksae.id btbatiktrusmi.com donalindotenun.com tokotenun.com tenunbali.com baliya.id
+kopisore67.com flocoffee.id umahkoffie.com muyencoffee.com tokokopi.shop ikopi.co.id sentrakopi.com kopimart.id
+anekasarirasa.com carpentierkitchen.com dorebyletao.com delovery.com maduasli.co.id
+duhamuslimwear.com ummumaher.com rumahmadani.com gudangonlinenibras.co.id brandedmoslemwear.com
+taskulitgarut.net garutkulit.id digarut.com jayuwan.id porteegoods.com
+mebelfurniturejepara.com mebeljeparajati.com mebelukir.com duaputrafurniture.id amanahfurniture.com
+tokomebel.id furniturejeparamebel.com
+jualpohon.com iplant.id agroindah.com agrobibit.id tokobenih.com safaagroinovasi.com
+towamatano.co.id nusantarakonveksi.com costumproject.com suffixkonveksi.com sarjanakonveksi.com pskonveksi.com vendorbaju.com
+athaya.co.id ranchoflorist.com annabellsflorist.com pinus.florist
+lelaflorist.web.id outerbloom.com
+kotagedejewellery.com tokoperakjogja.com cincinnikahmurah.com tokoperakkotagede.com
+partsindonesia.com hnsmotoparts.com webike.id nolimitz.id
+starcompjogja.com kanakomputer.com klikgalaxy.com dbklik.co.id hexacom.id
+dani-craft.com bukuindie.com tokobuku.co.id ayemediapublishing.com mojokstore.com
+asshidiqaqiqah.com rizkiaqiqah.com nur-aqiqah.com cahayaaqiqah.com sahabataqiqah.co.id aqiqahalmeera.com labbaikaqiqah.com
+sebutik.com supplierperlengkapansekolah.com mainanedukatif.online
+petshopgrosir.com petshopindonesia.com sispet.id amigospetshop.com antonpancing.com deepstrikefishing.id
+amazy.co.id donita.id samarafrozenfood.com furnitureku.com karyamahogany.com logamtembagakuningan.com gojamu.com jualjamu.com
+kerajaangitar.com redmusikbali.com queen-music.com hamzahbatik.co.id keripik-lampung.com berdikaribook.red rodalink.com
+
+# Gave no page in two runs on 28 Dec 2026: they refuse automated browsers or are down (amblefootwear.com is parked).
+# Not part of a normal run. Check these by hand in a normal browser.
+[blocked]
+republika.co.id tribunnews.com tirto.id permatabank.com bankbsi.co.id jago.com bankmandiri.co.id dana.id manulife.co.id xendit.co
+tokopedia.com ajaib.co.id idx.co.id blibli.com uob.co.id klikindomaret.com pegipegi.com firstmedia.com kemdikbud.go.id bmkg.go.id
+imigrasi.go.id kitabisa.com tempo.co bisnis.com/read/20261209/563/2028132/ojk-setop-1529-entitas-keuangan-ilegal-mayoritas-pinjol
+kumparan.com katadata.co.id pikiran-rakyat.com bri.co.id btn.co.id danamon.co.id flip.id stockbit.com electronic-city.com
+monotaro.id garuda-indonesia.com pln.co.id wahana.com kemensos.go.id kemenkeu.go.id bi.go.id ui.ac.id jabarprov.go.id ub.ac.id
+idcloudhost.com 99.co/id loker.id cekaja.com glints.com thejakartapost.com jawapos.com ocbc.id bni.co.id bibit.id allianz.co.id
+eigeradventure.com uniqlo.com/id/id hartonoelektronika.com megasyariah.co.id grid.id citilink.co.id tiket.com tiki.id itb.ac.id
+unpad.ac.id biofarma.co.id lamudi.co.id jobstreet.co.id zenius.net dewaweb.com im3.id medium.com tri.co.id pesansaja.com
+bolulembang.co.id sepatucibaduyut.com custommebeljepara.com txture.com interiorjepara.com bibittanaman.id tokobibit.com
+kinanflorist.com bintang.florist istanaflorist.com rainneflorist.id belipart.com madumurni.org aqiqah.toko-abi.com benso.pet
+rotanscraft.com amblefootwear.com

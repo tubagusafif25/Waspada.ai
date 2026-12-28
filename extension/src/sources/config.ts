@@ -1,0 +1,43 @@
+declare const __STORE__: boolean;
+declare const __TEST__: boolean;
+
+/** The product name, in one place. */
+export const NAME = "JanganAsalKlik";
+
+/** Store build: OpenPhish allows personal use only, so it stays out until they give written permission. */
+export const STORE = __STORE__;
+export const TEST = __TEST__;
+
+export interface Settings {
+  consentAt: string | null;
+  auto: boolean;
+  fullPage: boolean;
+  trustpositif: boolean;
+  openphish: boolean;
+  /** The user's own Google API keys. Empty = source is off. */
+  safebrowsingKey: string;
+  webriskKey: string;
+}
+
+export const DEFAULTS: Settings = {
+  consentAt: null,
+  auto: true,
+  fullPage: true,
+  trustpositif: true,
+  openphish: !STORE,
+  safebrowsingKey: "",
+  webriskKey: "",
+};
+
+export async function getSettings(): Promise<Settings> {
+  const { settings } = await chrome.storage.local.get("settings");
+  return { ...DEFAULTS, ...(settings as Partial<Settings> | undefined) };
+}
+
+export async function setSettings(patch: Partial<Settings>): Promise<void> {
+  await chrome.storage.local.set({ settings: { ...(await getSettings()), ...patch } });
+}
+
+export const ORIGINS = ["http://*/*", "https://*/*"];
+
+export const hasAccess = () => chrome.permissions.contains({ origins: ORIGINS });
