@@ -30,6 +30,9 @@ cpSync(`${src}/ui/style.css`, `${out}/style.css`);
 cpSync("docs/privasi.html", `${out}/privasi.html`); // the same page the store listing links to
 cpSync("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", `${out}/inter.woff2`);
 cpSync("extension/icons", `${out}/icons`, { recursive: true });
+cpSync("extension/data/official.json", `${out}/data/official.json`);
+cpSync("extension/data/phishing", `${out}/data/phishing`, { recursive: true });
+cpSync("extension/data/LICENSES.txt", `${out}/data/LICENSES.txt`);
 if (blocklist && existsSync("extension/data/trustpositif/meta.json")) cpSync("extension/data/trustpositif", `${out}/data/trustpositif`, { recursive: true });
 if (test) await import("../tests/fixture-data.ts").then((m) => writeFileSync(`${out}/data/test.json`, JSON.stringify(m.testData())));
 

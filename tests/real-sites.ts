@@ -78,6 +78,6 @@ for (const g of [...new Set(results.map((r) => r.group))]) {
   console.log(g, "checked:", results.filter((r) => r.group === g && VERDICTS.includes(r.verdict)).length, count);
 }
 mkdirSync("dist", { recursive: true });
-writeFileSync(`dist/real-sites-${args.length === 1 && groups[args[0]!] ? args[0] : "all"}${part ? `-${part[1]}` : ""}.json`, JSON.stringify(results, null, 1));
+writeFileSync(`dist/real-sites-${process.env.OUT ?? ""}${args.length === 1 && groups[args[0]!] ? args[0] : "all"}${part ? `-${part[1]}` : ""}.json`, JSON.stringify(results, null, 1));
 console.log("All results, with page titles: dist/real-sites-*.json");
 process.exit(0);

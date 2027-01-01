@@ -24,7 +24,8 @@ THIS EXTENSION IS FOR BETA TESTING. Ini versi uji coba. Kalau hasilnya salah, te
 YANG DIPERIKSA
 • Alamat yang meniru situs bank, toko, atau layanan lain, termasuk huruf yang dipalsukan
 • Pemberi pinjaman yang tidak ada di daftar berizin OJK
-• Situs yang masuk daftar ilegal Satgas PASTI
+• Situs yang masuk daftar ilegal Satgas PASTI atau daftar phishing publik
+• Umpan seperti "dana kaget", grup WhatsApp palsu, dan hadiah gratis, serta situs judi online
 • Situs yang baru dibuat
 • Halaman yang meminta PIN, OTP, atau nomor kartu secara mencurigakan
 • Permintaan transfer ke rekening pribadi, harga yang tidak masuk akal, dan desakan supaya buru-buru
@@ -33,7 +34,7 @@ YANG DIPERIKSA
 HASILNYA
 • Bahaya: ada tanda penipuan yang kuat. Peringatan muncul sebelum kamu lanjut.
 • Hati-hati: ada yang perlu kamu cek dulu.
-• Aman: alamatnya ada di daftar situs yang sudah kami cek.
+• Aman: kami mengenal pemilik situsnya dan tidak menemukan tanda bahaya.
 • Belum dikenal: kami tidak menemukan tanda bahaya, tapi belum mengenal situsnya.
 
 Setiap peringatan disertai alasannya dan langkah selanjutnya, termasuk ke mana melapor kalau kamu sudah terlanjur transfer.

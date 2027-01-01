@@ -1,0 +1,167 @@
+# Official sites that Wikidata misses. Each one was opened and its own page names it. One per line: domain | name
+# Never add a place where anyone can publish or sell, or a lender that isn't on the OJK list.
+99.co | 99.co
+accurate.id | Accurate Online
+acehardware.co.id | ACE Hardware Indonesia
+airbnb.co.id | Airbnb
+airnavindonesia.co.id | AirNav Indonesia
+ajaib.co.id | Ajaib
+akulaku.com | Akulaku
+alfagift.id | Alfagift
+almanhaj.or.id | Almanhaj
+alodokter.com | Alodokter
+avoskinbeauty.com | Avoskin
+axa-mandiri.co.id | AXA Mandiri
+axa.co.id | AXA Indonesia
+axis.co.id | AXIS
+bankbsn.co.id | Bank Syariah Nasional
+bankmandiritaspen.co.id | Bank Mandiri Taspen
+bareksa.com | Bareksa
+bcafinance.co.id | BCA Finance
+bcalife.co.id | BCA Life
+belajar.id | belajar.id Kemendikdasmen
+beritasatu.com | BeritaSatu
+berrybenka.com | Berrybenka
+bhinneka.com | Bhinneka
+biznetgio.com | Biznet Gio
+biznetnetworks.com | Biznet
+bni-life.co.id | BNI Life
+bola.com | Bola.com
+bola.net | Bola.net
+bosch-pt.co.id | Bosch Power Tools Indonesia
+bpdntt.co.id | Bank NTT
+bpkpenabur.or.id | BPK PENABUR
+brainacademy.id | Brain Academy
+bridgestone.co.id | Bridgestone Indonesia
+brilio.net | Brilio
+brksyariah.co.id | BRK Syariah
+bro.do | Brodo
+byu.id | by.U
+cakap.com | Cakap
+carmudi.co.id | Carmudi
+carsome.id | Carsome
+cbn.id | CBN
+cekrekening.id | Cek Rekening Komdigi
+cgv.id | CGV
+charleskeith.co.id | Charles & Keith Indonesia
+chery.co.id | Chery Indonesia
+cinema21.co.id | Cinema XXI
+converse.id | Converse Indonesia
+cottonink.co.id | Cottonink
+danantaraindonesia.co.id | Danantara Indonesia
+dekoruma.com | Dekoruma
+detik.com | detikcom
+dicoding.com | Dicoding
+digimap.co.id | Digimap
+doku.com | DOKU
+domainesia.com | DomaiNesia
+duitku.com | Duitku
+duniagames.co.id | Dunia Games
+e-meterai.co.id | e-Meterai
+electrolux.co.id | Electrolux Indonesia
+epson.co.id | Epson Indonesia
+erafone.com | Erafone
+eraspace.com | Eraspace
+erigostore.co.id | Erigo
+fajar.co.id | Fajar
+faspay.co.id | Faspay
+fimela.com | Fimela
+finpay.id | Finpay
+footlocker.id | Foot Locker Indonesia
+gopay.com | GoPay
+grid.id | Grid.ID
+gridoto.com | GridOto
+halodoc.com | Halodoc
+hipwee.com | Hipwee
+ibox.co.id | iBox
+idntimes.com | IDN Times
+idwebhost.com | IDwebhost
+idxchannel.com | IDX Channel
+ikea.co.id | IKEA Indonesia
+indahlogistik.co.id | Indah Logistik
+indibiz.co.id | Indibiz Telkom
+indodana.id | Indodana
+indopaket.co.id | Indopaket
+investor.id | Investor Daily
+ipaymu.com | iPaymu
+jagoanhosting.com | Jagoan Hosting
+jakartanotebook.com | JakartaNotebook
+jenius.com | Jenius
+jurnal.id | Mekari Jurnal
+k24klik.com | K24Klik
+kalibrr.com | Kalibrr
+kasirpintar.co.id | Kasir Pintar
+katadata.co.id | Katadata
+kbbi.web.id | KBBI Online
+kitalulus.com | KitaLulus
+klikdokter.com | KlikDokter
+klikpajak.id | Mekari Klikpajak
+kompas.com | Kompas.com
+kopikenangan.com | Kopi Kenangan
+kredivo.com | Kredivo
+kredivo.id | Kredivo
+levi.co.id | Levi's Indonesia
+lifepal.co.id | Lifepal
+lionparcel.com | Lion Parcel
+loket.com | Loket
+lottemart.co.id | LOTTE Mart Indonesia
+majoo.id | majoo
+mamikos.com | Mamikos
+mandirisekuritas.co.id | Mandiri Sekuritas
+microsoftonline.com | Microsoft
+midtrans.com | Midtrans
+mitrakeluarga.com | Mitra Keluarga
+mizanstore.com | Mizanstore
+mojok.co | Mojok
+muslim.or.id | Muslim.or.id
+netflix.net | Netflix
+newbalance.co.id | New Balance Indonesia
+niagahoster.co.id | Niagahoster
+olx.co.id | OLX Indonesia
+orami.co.id | Orami
+oto.com | Oto
+otomotifnet.com | Otomotifnet
+parapuan.co | Parapuan
+paxel.co | Paxel
+pinhome.id | Pinhome
+plniconplus.co.id | PLN Icon Plus
+pluang.com | Pluang
+pnm.co.id | Permodalan Nasional Madani
+popmama.com | Popmama
+posdigi.co.id | Posdigi
+prudential.co.id | Prudential Indonesia
+ptba.co.id | Bukit Asam
+ptfi.co.id | Freeport Indonesia
+ptpp.co.id | PT PP
+quipper.com | Quipper
+ralali.com | Ralali
+redbus.id | redBus
+reebok.id | Reebok Indonesia
+roblox.com | Roblox
+rumah123.com | Rumah123
+rumahweb.com | Rumahweb
+ruparupa.com | ruparupa
+shopeefood.co.id | ShopeeFood
+shopeepay.co.id | ShopeePay
+sindonews.com | SINDOnews
+skechers.id | Skechers Indonesia
+sociolla.com | Sociolla
+somethinc.com | Somethinc
+sportsstation.id | Sports Station
+spx.co.id | SPX Express
+steampowered.com | Steam
+stevemadden.id | Steve Madden Indonesia
+stockbit.com | Stockbit
+suara.com | Suara.com
+sunstarmotor.id | Sun Star Motor
+talenta.co | Mekari Talenta
+taspen.co.id | TASPEN
+telkom.co.id | Telkom Indonesia
+telkomsat.co.id | Telkomsat
+tix.id | TIX ID
+wahana.com | Wahana
+wardahbeauty.com | Wardah
+wartaekonomi.co.id | Warta Ekonomi
+wifi.id | wifi.id
+xendit.co | Xendit
+yamaha-motor.co.id | Yamaha Motor Indonesia

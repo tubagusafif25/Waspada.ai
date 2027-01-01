@@ -3,14 +3,14 @@ import brandsJson from "../../data/brands.json" with { type: "json" };
 import ojkJson from "../../data/ojk.json" with { type: "json" };
 import pastiJson from "../../data/pasti.json" with { type: "json" };
 import { evaluate, looksSuspicious, type Facts } from "../engine/flags.ts";
-import type { Brand, LenderList, PageFeatures, SourceResult } from "../engine/types.ts";
-import { parseSite } from "../engine/url.ts";
+import type { Brand, LenderList, OfficialSites, PageFeatures, SourceResult } from "../engine/types.ts";
+import { isOpenPlatform, parseSite } from "../engine/url.ts";
 import { decide, sortFlags } from "../engine/verdict.ts";
 import { getSettings, hasAccess, NAME, ORIGINS, STORE, TEST, TRUSTPOSITIF } from "../sources/config.ts";
 import { safeBrowsing, sessionCache, webRisk } from "../sources/google.ts";
 import { openphish } from "../sources/openphish.ts";
 import { registered } from "../sources/rdap.ts";
-import { trustpositif } from "../sources/trustpositif.ts";
+import { hashList } from "../sources/hashlist.ts";
 import { tabKey, type Report } from "../ui/report.ts";
 
 interface Data {
@@ -28,6 +28,10 @@ const ready = TEST ? fetch(chrome.runtime.getURL("data/test.json")).then(async (
   const join = (a: LenderList, b: LenderList) => ({ ...b, entries: [...a.entries, ...b.entries] });
   data = { ages: t.ages, brands: [...data.brands, ...t.brands], ojk: join(data.ojk, t.ojk), pasti: join(data.pasti, t.pasti) };
 }) : Promise.resolve();
+
+// A large file, so it is read once when the first page is checked. Without it those sites are only "belum dikenal".
+let official: Promise<OfficialSites> | undefined;
+const officialSites = () => (official ??= fetch(chrome.runtime.getURL("data/official.json")).then(async (r) => ((await r.json()) as { sites: OfficialSites }).sites).catch(() => ({})));
 
 const SCRIPT = "page-reader";
 
@@ -49,7 +53,7 @@ async function syncScript() {
 const TITLES = {
   bahaya: "BAHAYA: jangan bayar atau isi data di sini",
   "hati-hati": "Hati-hati: ada yang perlu dicek",
-  aman: "Aman: ini alamat resmi",
+  aman: "Aman: kami mengenal situs ini",
   "belum-dikenal": "Belum dikenal: kami belum mengenal situs ini",
 };
 
@@ -71,15 +75,15 @@ async function check(tabId: number, url: string, page: PageFeatures): Promise<{ 
 
   const run = crypto.randomUUID();
   const allowed = ((await chrome.storage.session.get("allow:" + tabId))["allow:" + tabId] as string[] | undefined) ?? [];
-  const facts: Facts = { site, page, brands: data.brands, ojk: data.ojk, pasti: data.pasti, sources: {}, now: new Date() };
+  const facts: Facts = { site, page, brands: data.brands, official: await officialSites(), ojk: data.ojk, pasti: data.pasti, sources: {}, now: new Date() };
 
   const publish = async (done: boolean): Promise<Report> => {
     const f = evaluate(facts);
     const report: Report = {
       run, url, host: site.unicodeHost, domain: site.domain, done,
-      verdict: decide(f.flags, Boolean(f.verified), done && facts.sources.trustpositif?.state !== "error"),
+      verdict: decide(f.flags, Boolean(f.recognised), done && facts.sources.trustpositif?.state !== "error" && facts.sources.phishing?.state !== "error"),
       flags: sortFlags(f.flags), ojk: f.ojk, ojkDate: data.ojk.as_of, failed: f.failed,
-      verified: f.verified?.name,
+      recognised: f.recognised, openPlatform: site.hosted || isOpenPlatform(site.host),
       official: f.lookalike ? { name: f.lookalike.brand.name, domain: f.lookalike.official, kind: f.lookalike.kind } : undefined,
       sources: facts.sources,
     };
@@ -93,11 +97,12 @@ async function check(tabId: number, url: string, page: PageFeatures): Promise<{ 
     return report;
   };
 
-  if (TRUSTPOSITIF && settings.trustpositif) facts.sources.trustpositif = await trustpositif(site);
+  facts.sources.phishing = await hashList("phishing", site);
+  if (TRUSTPOSITIF && settings.trustpositif) facts.sources.trustpositif = await hashList("trustpositif", site);
   let report = await publish(false);
 
   // Network checks, all at once. Each one is optional and a failure never blocks the others.
-  const suspicious = looksSuspicious(site, page, data.brands);
+  const suspicious = looksSuspicious(facts);
   const jobs: Promise<unknown>[] = [];
   const ask = (id: "safebrowsing" | "webrisk" | "openphish", p: Promise<SourceResult>) =>
     jobs.push(p.then((r) => (facts.sources[id] = r)));

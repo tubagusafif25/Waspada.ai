@@ -1,11 +1,11 @@
-// Komdigi's public blocklist. Looked up on the device from files made by tools/trustpositif.ts.
+// Site lists kept inside the extension as hashes, in files made by tools/trustpositif.ts and tools/phishing.ts.
+// Looking a site up sends nothing.
 import { hostChain, inShard, sha256 } from "../engine/hash.ts";
 import type { SourceResult } from "../engine/types.ts";
 import type { Site } from "../engine/url.ts";
 
-const file = (name: string) => fetch(chrome.runtime.getURL(`data/trustpositif/${name}`));
-
-export async function trustpositif(site: Site): Promise<SourceResult> {
+export async function hashList(folder: "trustpositif" | "phishing", site: Site): Promise<SourceResult> {
+  const file = (name: string) => fetch(chrome.runtime.getURL(`data/${folder}/${name}`));
   try {
     if (!(await file("meta.json")).ok) return { state: "off", detail: "Daftar belum dibuat" };
   } catch {

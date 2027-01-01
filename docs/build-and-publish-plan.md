@@ -27,7 +27,7 @@ extension/               TypeScript, MV3, esbuild
   src/background/        service worker: consent, checks, badge
   src/content/           reads page features, never typed values
   src/popup/  src/pages/ popup; onboarding.html, warning.html, settings.html
-  data/                  brands.json (also the verified list), ojk.json, pasti.json, rdap.json
+  data/                  brands.json, official.json, phishing/, ojk.json, pasti.json, rdap.json
 data/source/             OJK and Satgas PDFs, dated
 tools/                   npm run lists (PDF to JSON), false-alarm test runner
 fixtures/                fictional demo sites
@@ -81,7 +81,7 @@ pass mark. Measure real token counts and costs before choosing.
 | 1 | Git repo, project setup, test runner | An empty extension loads in Chrome |
 | 2 | `url.ts`: real domain, lookalike characters, near-miss names | Tests pass for every trick listed in `red-flags.md` |
 | 3 | `flags.ts` and `verdict.ts` | The demo-site table in `red-flags.md` passes as tests |
-| 4 | Verified and brand lists: start with 50, grow to 200 | Each entry opened and checked |
+| 4 | Brand list: start with 50, grow to 200. Official list: built by `tools/official.ts` | Each brand and hand-added site opened and checked |
 | 5 | OJK and Satgas converter, `ojk.ts` | 94 lenders (or the current number) match the PDF |
 | 6 | Onboarding and consent | Before "Setuju", the extension has no site access. Removing access stops scanning |
 | 7 | Content script and badge | Correct badge on all demo sites |

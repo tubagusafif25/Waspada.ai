@@ -42,6 +42,8 @@ export interface PageFeatures {
   /** The page itself takes loan applications. */
   loanForm: boolean;
   companyNames: string[];
+  /** The page offers online gambling (not just writes about it). */
+  gambling?: string;
   hasContactOrTerms: boolean;
 }
 
@@ -50,7 +52,15 @@ export interface Brand {
   /** Words that identify the brand in an address or a title. */
   tokens: string[];
   domains: string[];
+  /** Its other real addresses, such as google.com.my. Trusted, but not used to look for imitations. */
+  also?: string[];
 }
+
+/** Why we recognise a site. Only "brand" was checked by hand, so the others still get the page checks. */
+export type Trust = "brand" | "institution" | "lender" | "official";
+
+/** Official sites confirmed by two public sources, made by tools/official.ts: domain to name. */
+export type OfficialSites = Record<string, string>;
 
 export interface LenderList {
   /** The list's own date. Null means no list has been loaded yet. */
@@ -68,4 +78,4 @@ export interface SourceResult {
   detail?: string;
 }
 
-export type SourceId = "trustpositif" | "safebrowsing" | "webrisk" | "openphish";
+export type SourceId = "phishing" | "trustpositif" | "safebrowsing" | "webrisk" | "openphish";

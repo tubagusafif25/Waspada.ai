@@ -1,13 +1,14 @@
 // Finds warning words in the visible text of a page. Pure text in, short quotes out.
 
 const RULES = {
+  // "Form Klaim Hadiah" is a normal page on a maker's site, so the claim has to be about the reader.
   // Sale wording such as "hanya hari ini" and "klaim sekarang" is left out: honest shops use it too.
   urgency:
-    /(sisa (waktu )?\d+ ?(menit|jam)|akun (anda|kamu|bank)?\s*(akan |telah |sudah )?di(blokir|bekukan|nonaktifkan)|(selamat[,!]? )(anda|kamu) (menang|mendapat|terpilih)|segera (verifikasi|konfirmasi|perbarui) (akun|data)|klaim hadiah)/i,
+    /(sisa (waktu )?\d+ ?(menit|jam)|akun (anda|kamu|bank)?\s*(akan |telah |sudah )?di(blokir|bekukan|nonaktifkan)|(selamat[,!]? )(anda|kamu) (menang|mendapat|terpilih)|segera (verifikasi|konfirmasi|perbarui) (akun|data)|klaim hadiah ?(mu|kamu|anda)\b)/i,
   personalTransfer:
     /(transfer|kirim|bayar)[^.\n]{0,60}(rekening|rek\.?|no\.? ?rek|dana|ovo|gopay)[^.\n]{0,60}(\ba\.?n\.?|\ba\/n|\batas nama)\s+(?!PT\b|CV\b|pribadi\b)[^\n.]{2,40}/i,
   apk: /((unduh|download|pasang|install|instal)[^.\n]{0,40}(\.apk|apk\b|aplikasi (ini |kami )?(di luar|dari luar)))/i,
-  officialClaim: /(resmi 100 ?%|100 ?% (resmi|aman|terpercaya)|(terdaftar|berizin|diawasi)( dan [a-z]+)*( oleh| di)? ojk)/i,
+  officialClaim: /(resmi 100 ?%|100 ?% resmi|(terdaftar|berizin|diawasi)( dan [a-z]+)*( oleh| di)? ojk)/i,
   loan: /(ajukan (pinjaman|kredit|sekarang)|pinjaman (online|tunai|cepat)|dana (tunai|langsung) cair|langsung cair|cair dalam \d+)/i,
   payment: /(bayar sekarang|checkout|lanjut(kan)? (ke )?pembayaran|transfer ke rekening|metode pembayaran)/i,
   shop: /(tambah ke keranjang|keranjang|beli sekarang|pesan sekarang|checkout|ongkir)/i,
@@ -16,6 +17,19 @@ const RULES = {
 } as const;
 
 export type TextRule = keyof typeof RULES;
+
+const GAMBLING =
+  /slot gacor|maxwin|max win|rtp (live|slot)|(bandar|agen|situs) (togel|slot|judi|bola)|togel online|judi online|slot ?88|slot online|scatter hitam|link alternatif|bonus new member|sbobet|mix parlay|live casino|freebet|pragmatic play|pg ?soft|bocoran slot|slot demo|depo(sit)? (pulsa|qris|dana)|daftar slot|toto macau/gi;
+
+/**
+ * Online gambling pages repeat many of these words and put them in the title.
+ * News about gambling uses one or two, so three different ones are needed.
+ */
+export function gambling(heading: string, text: string): string | undefined {
+  const top = new Set(heading.toLowerCase().match(GAMBLING) ?? []);
+  const all = new Set([...top, ...(text.toLowerCase().match(GAMBLING) ?? [])]);
+  return top.size > 0 && all.size >= 3 ? [...all].slice(0, 3).join(", ") : undefined;
+}
 
 /** Returns the matching words with a little context, at most 120 characters. */
 export function match(rule: TextRule, text: string): string | undefined {

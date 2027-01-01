@@ -1,0 +1,37 @@
+Data inside this extension and where it comes from
+
+official.json
+  Names and official websites: Wikidata, CC0 1.0 (https://www.wikidata.org/wiki/Wikidata:Licensing)
+  Which sites people visit: Chrome UX Report by Google, CC BY 4.0 (https://developer.chrome.com/docs/crux/methodology),
+  monthly list cached at https://github.com/zakird/crux-top-lists. Changed: reduced to registrable domains and combined with Wikidata.
+
+phishing/
+  Phishing.Database, MIT License (https://github.com/Phishing-Database/Phishing.Database)
+  Changed: popular and recognised sites taken out, the rest stored as shortened hashes.
+
+  MIT License
+
+  Copyright (c) 2018-2026 Mitchell Krog - github.com/mitchellkrogza
+  Copyright (c) 2018-2026 Nissar Chababy - github.com/funilrys
+  Copyright (c) 2018-2026 Phishing.Database Contributors - github.com/Phishing-Database
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+ojk.json, pasti.json
+  Public lists by Otoritas Jasa Keuangan and Satgas PASTI (https://ojk.go.id). This project is not affiliated with either.

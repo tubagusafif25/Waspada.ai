@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bigDiscount, companyNames, match } from "../extension/src/engine/text.ts";
+import { bigDiscount, companyNames, gambling, match } from "../extension/src/engine/text.ts";
 import type { Flag } from "../extension/src/engine/types.ts";
-import { findLookalike, parseSite } from "../extension/src/engine/url.ts";
+import { findBait, findLookalike, parseSite } from "../extension/src/engine/url.ts";
 import { decide } from "../extension/src/engine/verdict.ts";
 import { brands, daysAgo, judge, t } from "./helpers.ts";
 
@@ -86,4 +86,57 @@ test("text rules", () => {
   assert.equal(match("urgency", "Promo hanya hari ini! Klaim sekarang"), undefined); assert.ok(match("urgency", "Klaim hadiah kamu"));
   assert.ok(match("contact", "CONTACT US")); assert.equal(bigDiscount("Rp200.000 Rp150.000"), undefined); assert.equal(bigDiscount("Diskon 50%"), undefined);
   assert.deepEqual(companyNames("Dikelola PT Maju Jaya Digital, Jakarta"), ["maju jaya digital"]);
+});
+
+const official = { "contohberita.com": "Contoh Berita" };
+test("recognised sites: institutions, licensed lenders and the official list", () => {
+  const kindOf = (u: string, page = {}) => { const j = judge(u, page, { official }); return [j.recognised?.trust, j.verdict]; };
+  assert.deepEqual(kindOf("https://kampuscontoh.ac.id/login", { hasPassword: true }), ["institution", "aman"]);
+  assert.deepEqual(kindOf("https://app.danacontoh.co.id", { loanForm: true, hasNik: true }), ["lender", "aman"]);
+  assert.deepEqual(kindOf("https://m.contohberita.com"), ["official", "aman"]);
+  assert.deepEqual(kindOf("https://contohberita.com.tipu.xyz"), [undefined, "belum-dikenal"]);
+  assert.deepEqual(kindOf("https://www.google.com.my/"), ["brand", "aman"]);
+  assert.deepEqual(kindOf("https://shopee.com.my/"), ["brand", "aman"]);
+});
+test("recognised sites can still get warnings", () => {
+  const go = "https://kabcontoh.go.id/";
+  assert.deepEqual(judge(go, { gambling: "slot gacor, maxwin, togel online" }).ids, ["23:medium"]);
+  assert.equal(judge(go, { sensitiveFormHosts: ["tipu.xyz"] }).verdict, "hati-hati");
+  assert.equal(judge(go, { hasPassword: true }, { sources: { phishing: { state: "listed" } } }).verdict, "bahaya");
+});
+test("places where anyone can publish are never aman", () => {
+  for (const u of ["https://docs.google.com/forms/d/x", "https://sites.google.com/view/x", "https://github.com/x", "https://toko.blogspot.com/", "https://bit.ly/x"]) {
+    const j = judge(u);
+    assert.deepEqual([j.recognised, j.verdict], [undefined, "belum-dikenal"], u);
+  }
+  assert.equal(judge("https://docs.google.com/forms/d/x", { title: "BCA", hasPin: true }).verdict, "bahaya");
+});
+test("bait and brands in front of the real domain", () => {
+  const bait = (u: string) => findBait(parseSite(u)!);
+  for (const u of ["https://dana-kaget.contoh.my.id", "https://klaiim-h4diah.contoh.xyz", "https://grup-whatsapp-viral.duckdns.org", "https://aktifkaan-paylaters.contoh.my.id", "https://codashop-gratis.contoh.top", "https://update-tarif.contoh.site"]) assert.ok(bait(u), u);
+  for (const u of ["https://grupoaviles.es", "https://danadesa.contoh.id", "https://grupwisata.com", "https://eventbrite.com", "https://dana-desa.go.id", "https://groupware.co.id", "https://paylater-news.com"]) assert.equal(bait(u), null, u);
+  assert.equal(kind("https://login.dana.contoh-akun.my.id/"), "brand-word");
+  assert.equal(judge("https://login.dana.contoh-akun.my.id/", { hasPin: true }).verdict, "bahaya");
+  assert.equal(kind("https://www.letelegramme.fr/"), undefined);
+  assert.equal(kind("https://peradaban.id/"), undefined);
+});
+test("gambling pages, but not news about gambling", () => {
+  assert.ok(gambling("Slot Gacor Maxwin", "daftar slot bonus new member togel online"));
+  assert.equal(gambling("Polisi tangkap bandar judi online", "Situs slot gacor itu diblokir."), undefined);
+  assert.equal(gambling("Berita hari ini", "slot gacor maxwin togel online"), undefined);
+});
+test("gambling words in the address", () => {
+  for (const u of ["https://colatogel-contoh.id", "https://mas4d-contoh.biz.id", "https://contoh-slot88.com"]) assert.deepEqual(judge(u).ids, ["23:medium"], u);
+  for (const u of ["https://www.toto.co.id", "https://pakdetoto.com", "https://slotcarracing.com", "https://timeslot.com", "https://cinema4d.com"]) assert.deepEqual(judge(u, {}, { official: { "cinema4d.com": "Cinema 4D" } }).ids, [], u);
+});
+test("the phishing list alone is Hati-hati, with a form it is Bahaya", () => {
+  const sources = { phishing: { state: "listed" } } as const;
+  assert.equal(judge("https://tokocontoh.com", {}, { sources }).verdict, "hati-hati");
+  assert.equal(judge("https://tokocontoh.com", { hasPassword: true }, { sources }).verdict, "bahaya");
+});
+test("wording that honest sites use too", () => {
+  assert.equal(match("urgency", "Form Klaim Hadiah"), undefined);
+  assert.ok(match("urgency", "Segera klaim hadiahmu"));
+  assert.equal(match("officialClaim", "Transaksi dijamin 100% aman"), undefined);
+  assert.ok(match("officialClaim", "Situs resmi 100%"));
 });

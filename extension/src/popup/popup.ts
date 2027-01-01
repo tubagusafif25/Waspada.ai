@@ -1,6 +1,6 @@
 import { getSettings, hasAccess, NAME, STORE, TRUSTPOSITIF } from "../sources/config.ts";
 import { banner, button, el, icon, leave, reasons, steps, wrongResult, wrongResultLabel } from "../ui/dom.ts";
-import { tabKey, type Report } from "../ui/report.ts";
+import { known, tabKey, type Report } from "../ui/report.ts";
 
 const root = document.getElementById("app")!;
 const page = (name: string) => () => void chrome.tabs.create({ url: chrome.runtime.getURL(name) }).then(() => window.close());
@@ -28,9 +28,10 @@ function detail(r: Report) {
   frame("Detail pemeriksaan", () => show(r), [
     el("h2", {}, `Yang sudah dicek untuk ${r.host}`),
     el("ul", { class: "checks" },
-      row(r.verified ? true : null, r.verified ? `Alamat resmi ${r.verified}` : "Belum ada di daftar situs resmi kami"),
+      row(r.recognised ? true : null, r.recognised ? known(r) : "Belum ada di daftar situs resmi kami"),
+      row(r.ojk !== "ilegal", r.ojk === "ilegal" ? "Ada di daftar ilegal Satgas PASTI" : "Tidak ada di daftar ilegal Satgas PASTI"),
+      source("Daftar phishing publik", s.phishing),
       row(!r.official, r.official ? `Mirip alamat resmi ${r.official.name}` : "Tidak meniru alamat situs resmi"),
-      r.ojk === "terdaftar" && row(true, `Terdaftar OJK (data per ${r.ojkDate})`),
       r.ojk === "belum-dimuat" && row(null, "Daftar OJK belum dimuat. Cek sendiri di ojk.go.id"),
       TRUSTPOSITIF && source("TrustPositif Komdigi", s.trustpositif), !STORE && source("OpenPhish", s.openphish),
       source("Google Safe Browsing", s.safebrowsing), source("Google Web Risk", s.webrisk)),

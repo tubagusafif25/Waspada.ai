@@ -1,6 +1,6 @@
 // Runs in the page after the user has agreed. Reads what the page shows and asks for.
 // It never reads the value of any field, so nothing the user types can leave the page.
-import { bigDiscount, companyNames, match } from "../engine/text.ts";
+import { bigDiscount, companyNames, gambling, match } from "../engine/text.ts";
 import type { PageFeatures } from "../engine/types.ts";
 
 const MAX_TEXT = 200_000;
@@ -87,6 +87,7 @@ function read(): PageFeatures {
     isShop,
     loanForm: wantsLoanData && Boolean(match("loan", text)),
     companyNames: companyNames(text),
+    gambling: gambling([document.title, ...[...document.querySelectorAll("h1")].filter((h) => !h.isContentEditable).map((h) => h.innerText)].join("\n"), text),
     hasContactOrTerms: infoLink || Boolean(match("contact", text) || match("terms", text)),
   };
 }

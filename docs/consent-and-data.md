@@ -54,8 +54,8 @@ with `Kirim sekali ini` and `Batal`. Nothing is sent without that click.
 
 | Action | What is sent | To | When |
 |---|---|---|---|
-| List, lookalike and page checks | Nothing | – | Every page, after consent |
-| Domain age | Domain name only | The domain registry (RDAP) | Domain not on our lists **and** a sensitive form, brand word, loan word or shop word is present |
+| List, lookalike, phishing-list and page checks | Nothing; the lists are inside the extension | – | Every page, after consent |
+| Domain age | Domain name only | The domain registry (RDAP) | Site not recognised **and** it has a sensitive form, brand word, loan word, shop word or bait in the address |
 | TrustPositif | Nothing; the list is inside the extension | – | Every page, if on. Not in the store build until Komdigi says we may reuse it (`--trustpositif` adds it) |
 | OpenPhish | Nothing about the page; we download their list | GitHub, where OpenPhish publishes it | Every 12 hours, if on. Not in the store build |
 | Google Safe Browsing | The first 4 bytes of up to 30 hashes of the address, never the address | Google | Every page, only if the user added a key |
@@ -81,13 +81,22 @@ no IP addresses in logs.
 | Satgas PASTI illegal list | **Use, updated by hand** | PDF attachments of [press releases](https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Default.aspx). Loaded: October 2026 (330 rows, 176 usable sites). Each PDF covers one period, so new ones are added to the old. Social media pages are skipped, because one bad page must not mark the whole platform |
 | OJK crypto trading whitelist | **Later** | [It exists](https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Terbitkan-Whitelist-Penyelenggara-Perdagangan-Aset-Keuangan-Digital-Dan-Aset-Kripto-Berizin.aspx); lenders come first |
 | RDAP domain age | **Use** | Live test on 28 Dec worked for `.go.id`, `.id` and `.xyz`, free and callable from the extension. Server list from [IANA](https://data.iana.org/rdap/dns.json) |
-| Verified list and brand list | **Build ourselves** | About 200 brands, each checked by opening the official site |
+| Brand list | **Build ourselves** | Used to find imitations, so each entry is checked by opening the official site |
+| Wikidata official websites | **Use, with a second source** | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing). Anyone can edit it, so a site also has to be in Chrome's data and its name has to match |
+| Chrome UX Report, top million | **Use to confirm Wikidata** | [CC BY 4.0](https://developer.chrome.com/docs/crux/methodology), credit in `LICENSES.txt`. Popularity alone never makes a site Aman |
+| Phishing.Database | **Use, looked up on the device** | [MIT](https://github.com/Phishing-Database/Phishing.Database). 387,347 addresses as hashes, about 2 MB. It doesn't say where every entry comes from. It is as old as the last release, so refresh it for each one |
+| Scam-Blocklist (jarelllama), Scam Blocklist (durablenapkin) | **Not used** | The first is GPL-3.0 and was last updated in November 2025. The second is small, mostly English, and lists some real sites |
 | Komdigi TrustPositif | **Use, looked up on the device** | Komdigi serves the [full list](https://trustpositif.komdigi.go.id/assets/db/domains_isp) (236 MB on 28 Dec). `npm run lists:trustpositif` shrinks it to 256 small hash files. No terms are published, so ask Komdigi before shipping it in the store |
 | Google Safe Browsing | **Use, with the user's own key** | [Non-commercial only](https://developers.google.com/safe-browsing/reference). Switch it off if the project ever earns money. Warnings must credit Google |
 | Google Web Risk | **Use, with the user's own key** | The commercial version. Needs a Google Cloud account with billing |
 | OpenPhish | **Use in the personal build only** | [Personal use only, no redistribution](https://openphish.com/terms.html). `npm run build:store` leaves it out until they give written permission |
 | Mendeley phishing set | **Only for testing or training L2 later** | [CC BY 4.0](https://data.mendeley.com/datasets/n96ncsr5g4/1), credit needed. From 2021 and not Indonesian |
 | cekrekening.id | **Link only, after Zack checks it once** | The page could not be verified by script |
+
+### Before each release (official sites and phishing)
+
+`npm run lists:official` downloads the sources and rebuilds both lists. Then run `npm test` and `node tests/address-rules.ts`, and
+look through the "left out" lines it prints.
 
 ### Monthly update (OJK and Satgas PASTI)
 

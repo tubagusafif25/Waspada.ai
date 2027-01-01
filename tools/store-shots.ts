@@ -61,6 +61,6 @@ try {
   await loan.p.evaluate(() => document.fonts.ready); await loan.p.screenshot({ path: `${out}/1-peringatan.png` });
   await poster("2-alamat-palsu", "Alamat palsu ketahuan, sampai ke hurufnya", "Satu huruf diganti supaya mirip situs bank. JanganAsalKlik menandai huruf itu dan menunjukkan alamat yang asli.", await popup(fake, "bahaya"));
   await poster("3-alasan", "Alasannya jelas, bukan cuma lampu merah", "Kamu melihat kenapa sebuah situs perlu dicek, lalu bisa memutuskan sendiri.", await popup("dapurbusari.shop", "hati-hati"));
-  await poster("4-situs-resmi", "Situs yang alamatnya sudah kami cek", "Tanda hijau hanya muncul kalau alamatnya ada di daftar situs resmi kami. Kalau tidak ada tanda bahaya tapi situsnya belum kami kenal, hasilnya “Belum dikenal”.", await popup("banknusantara.co.id", "aman"));
+  await poster("4-situs-resmi", "Tahu mana situs yang resmi", "Tanda hijau hanya muncul kalau alamatnya ada di daftar situs resmi kami. Kalau tidak ada tanda bahaya tapi situsnya belum kami kenal, hasilnya “Belum dikenal”.", await popup("banknusantara.co.id", "aman"));
 } finally { await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]); server.close(); }
 console.log("store/screenshots ready"); process.exit(0);

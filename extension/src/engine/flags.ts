@@ -1,12 +1,13 @@
 // Turns facts about a page into flags. Numbers and weights follow docs/red-flags.md.
 import { normalizeCompany } from "./text.ts";
-import type { Brand, Flag, LenderList, PageFeatures, SourceId, SourceResult } from "./types.ts";
-import { findLookalike, findVerified, isUnder, type Lookalike, type Site } from "./url.ts";
+import type { Brand, Flag, LenderList, OfficialSites, PageFeatures, SourceId, SourceResult, Trust } from "./types.ts";
+import { findBait, findLookalike, findVerified, gamblingAddress, isOpenPlatform, isUnder, RESTRICTED, type Lookalike, type Site } from "./url.ts";
 
 export interface Facts {
   site: Site;
   page: PageFeatures;
   brands: Brand[];
+  official: OfficialSites;
   ojk: LenderList;
   pasti: LenderList;
   /** Undefined = not asked or no answer. */
@@ -19,11 +20,28 @@ export type OjkStatus = "terdaftar" | "nama-saja" | "tidak-terdaftar" | "ilegal"
 
 export interface Findings {
   flags: Flag[];
-  verified?: Brand;
+  recognised?: Recognised;
   lookalike: Lookalike | null;
   ojk: OjkStatus;
   /** Lookups that failed, in words the user can read. */
   failed: string[];
+}
+
+export interface Recognised {
+  trust: Trust;
+  name: string;
+}
+
+/** Whether we know whose site this is. Being popular or old is never enough. */
+export function recognise(site: Site, f: Pick<Facts, "brands" | "official" | "ojk">): Recognised | undefined {
+  if (isOpenPlatform(site.host)) return undefined;
+  const brand = findVerified(site, f.brands);
+  if (brand) return { trust: "brand", name: brand.name };
+  if (RESTRICTED.test(site.domain)) return { trust: "institution", name: site.domain };
+  const lender = f.ojk.entries.find((e) => e.domains.some((d) => isUnder(site.host, d)));
+  if (lender) return { trust: "lender", name: lender.brand || lender.name };
+  if (!site.hosted && Object.hasOwn(f.official, site.domain)) return { trust: "official", name: f.official[site.domain]! };
+  return undefined;
 }
 
 const DAY = 86_400_000;
@@ -39,7 +57,7 @@ const GOOGLE_ADVISORY = { text: "Advisory provided by Google", url: "https://dev
 
 const GENERIC = new Set(
   ("login masuk daftar akun internet mobile banking bank promo resmi hadiah undian verifikasi konfirmasi customer care service " +
-    "official indonesia festival poin online id co com www layanan nasabah selamat datang di ke situs web website portal klaim").split(" "),
+    "official indonesia festival poin online id co com www layanan nasabah selamat datang undangan grup di ke situs web website portal klaim").split(" "),
 );
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -67,9 +85,11 @@ export function hasSensitiveForm(p: PageFeatures): boolean {
 }
 
 /** Whether asking a paid or outside service about this site is worth it. */
-export function looksSuspicious(site: Site, page: PageFeatures, brands: Brand[]): boolean {
-  if (findVerified(site, brands)) return false;
+export function looksSuspicious(f: Pick<Facts, "site" | "page" | "brands" | "official" | "ojk">): boolean {
+  const { site, page, brands } = f;
+  if (recognise(site, f)) return false;
   return Boolean(
+    findBait(site) ||
     hasSensitiveForm(page) || page.isShop || page.loanForm || page.apk || page.personalTransfer || page.urgency ||
       claimsBrand(page, brands) || findLookalike(site, brands),
   );
@@ -93,7 +113,7 @@ export function evaluate(f: Facts): Findings {
   const add = (id: string, weight: Flag["weight"], layer: Flag["layer"], title: string, extra: Partial<Flag> = {}) =>
     void flags.push({ id, weight, layer, title, ...extra });
 
-  const verified = findVerified(site, brands);
+  const recognised = recognise(site, f);
   const sensitive = hasSensitiveForm(page);
 
   // Flag 1: lists
@@ -109,6 +129,11 @@ export function evaluate(f: Facts): Findings {
   if (f.sources.openphish?.state === "listed") {
     add("1", "strong", "L1", "Dilaporkan sebagai situs phishing", { detail: "Alamat ini ada di daftar OpenPhish." });
   }
+  if (f.sources.phishing?.state === "listed") {
+    // A public list with some mistakes and some hacked but honest shops, so it needs a second sign to be strong.
+    const risky = sensitive || page.loanForm || page.apk || claimsBrand(page, brands) || findLookalike(site, brands);
+    add("1c", risky ? "strong" : "medium", "L1", "Dilaporkan sebagai situs phishing", { detail: "Alamat ini ada di daftar publik Phishing.Database." });
+  }
   if (f.sources.trustpositif?.state === "listed") {
     // Komdigi blocks sites for many reasons (gambling, adult content, politics), so the listing alone is not a scam sign.
     add("1b", sensitive || page.loanForm || page.isShop ? "medium" : "weak", "L1", "Masuk daftar blokir Komdigi", {
@@ -116,16 +141,35 @@ export function evaluate(f: Facts): Findings {
     });
   }
   const label: Record<SourceId, string> = {
-    trustpositif: "TrustPositif", safebrowsing: "Google Safe Browsing", webrisk: "Google Web Risk", openphish: "OpenPhish",
+    phishing: "Daftar phishing", trustpositif: "TrustPositif", safebrowsing: "Google Safe Browsing", webrisk: "Google Web Risk", openphish: "OpenPhish",
   };
   for (const [id, r] of Object.entries(f.sources) as [SourceId, SourceResult][]) {
     if (r.state === "error") failed.push(label[id]);
   }
 
-  if (verified) {
-    // Only outside reports count on a verified site. Its own login and payment forms are expected.
-    return { flags, verified, lookalike: null, ojk: "tidak-relevan", failed };
+  // Real sites get hacked too, and gambling pages are the usual sign on school and government sites.
+  const betName = recognised ? null : gamblingAddress(site);
+  if (page.gambling && recognised?.trust !== "brand") {
+    add("23", "medium", "L2", "Menawarkan judi online", { detail: "Judi online dilarang di Indonesia.", quote: page.gambling });
+  } else if (betName) {
+    add("23", "medium", "L1", "Alamatnya seperti situs judi online", { detail: `Ada kata "${betName}" di alamatnya. Judi online dilarang di Indonesia.` });
   }
+  // Flag 9: sensitive form goes elsewhere
+  const away = page.sensitiveFormHosts.find((h) => !isUnder(h, site.domain) && !KNOWN_PROCESSORS.some((k) => isUnder(h, k)));
+  const addAway = (weight: Flag["weight"]) => away && add("9", weight, "L2", "Data yang kamu isi dikirim ke situs lain", { detail: `Dikirim ke ${away}` });
+
+  if (recognised) {
+    // We know the owner, so its own login, payment and loan forms are expected. On a site we checked by hand, only outside reports count.
+    if (recognised.trust !== "brand") {
+      addAway("medium");
+      if (page.personalTransfer) add("12", "medium", "L2", "Minta transfer ke rekening pribadi", { quote: page.personalTransfer });
+    }
+    return { flags, recognised, lookalike: null, ojk: recognised.trust === "lender" ? "terdaftar" : "tidak-relevan", failed };
+  }
+
+  // Flag 3b: bait in the address
+  const bait = findBait(site);
+  if (bait) add("3b", "medium", "L1", "Alamatnya memakai umpan yang sering dipakai penipu", { detail: `Kata di alamatnya: "${bait.replace(/-/g, " ")}"` });
 
   // Flags 2 and 3: lookalike address
   const claimed = claimsBrand(page, brands);
@@ -178,7 +222,7 @@ export function evaluate(f: Facts): Findings {
   }
 
   // Flags that are only strong next to another sign of impersonation or a new domain.
-  const context = flags.some((x) => ["2", "3", "4", "10"].includes(x.id));
+  const context = flags.some((x) => ["2", "3", "3b", "4", "10"].includes(x.id));
 
   // Flag 8: OTP, PIN, card
   const asks = [page.hasOtp && "kode OTP", page.hasPin && "PIN", page.hasCard && "nomor kartu"].filter(Boolean).join(", ");
@@ -188,9 +232,7 @@ export function evaluate(f: Facts): Findings {
     });
   }
 
-  // Flag 9: sensitive form goes elsewhere
-  const away = page.sensitiveFormHosts.find((h) => !isUnder(h, site.domain) && !KNOWN_PROCESSORS.some((k) => isUnder(h, k)));
-  if (away) add("9", context ? "strong" : "medium", "L2", "Data yang kamu isi dikirim ke situs lain", { detail: `Dikirim ke ${away}` });
+  addAway(context ? "strong" : "medium");
 
   // Flag 11: APK
   if (page.apk) {

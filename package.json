@@ -13,6 +13,7 @@
     "test:browser": "node tools/build.ts --test && node tests/browser.ts",
     "lists": "node tools/lists.ts",
     "lists:trustpositif": "node tools/trustpositif.ts",
+    "lists:official": "node tools/official.ts --download && node tools/phishing.ts",
     "lists:rdap": "node tools/rdap.ts"
   },
   "devDependencies": {
