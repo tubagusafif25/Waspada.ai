@@ -56,7 +56,7 @@ with `Kirim sekali ini` and `Batal`. Nothing is sent without that click.
 |---|---|---|---|
 | List, lookalike and page checks | Nothing | – | Every page, after consent |
 | Domain age | Domain name only | The domain registry (RDAP) | Domain not on our lists **and** a sensitive form, brand word, loan word or shop word is present |
-| TrustPositif | Nothing; the list is inside the extension | – | Every page, if on |
+| TrustPositif | Nothing; the list is inside the extension | – | Every page, if on. Not in the store build until Komdigi says we may reuse it (`--trustpositif` adds it) |
 | OpenPhish | Nothing about the page; we download their list | GitHub, where OpenPhish publishes it | Every 12 hours, if on. Not in the store build |
 | Google Safe Browsing | The first 4 bytes of up to 30 hashes of the address, never the address | Google | Every page, only if the user added a key |
 | Google Web Risk | The site name (`https://host/`), never the full address | Google | Same condition as domain age, only if the user added a key |

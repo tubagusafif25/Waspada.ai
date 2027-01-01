@@ -52,5 +52,6 @@
  {"name":"WhatsApp","tokens":["whatsapp"],"domains":["whatsapp.com"]},
  {"name":"Facebook","tokens":["facebook"],"domains":["facebook.com"]},
  {"name":"Instagram","tokens":["instagram"],"domains":["instagram.com"]},
- {"name":"Netflix","tokens":["netflix"],"domains":["netflix.com"]}
+ {"name":"Netflix","tokens":["netflix"],"domains":["netflix.com"]},
+ {"name":"Cermati","tokens":[],"domains":["cermati.com"]}
 ]

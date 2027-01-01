@@ -43,6 +43,8 @@ export function bigDiscount(text: string): string | undefined {
     // Other words in between mean two products: "Rp330.000. KAOS OBLONG Rp30.000".
     if (/[a-z]/i.test(m[2]!.replace(/\b(jadi|menjadi|hanya|cuma|sekarang|harga|promo|normal|diskon)\b/gi, ""))) continue;
     const [a, b] = [m[1]!, m[3]!].map((n) => Number(n.replace(/\./g, ""))) as [number, number];
+    // "Naik Rp 2.000 jadi Rp 2.427.000" is a price going up.
+    if (/jadi/i.test(m[2]!) && a < b) continue;
     if (Math.max(a, b) >= 100_000 && Math.min(a, b) > 0 && Math.min(a, b) <= Math.max(a, b) * 0.1) {
       return m[0].replace(/\s+/g, " ").trim();
     }

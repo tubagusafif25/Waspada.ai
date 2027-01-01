@@ -1,4 +1,4 @@
-import { getSettings, hasAccess, NAME } from "../sources/config.ts";
+import { getSettings, hasAccess, NAME, STORE, TRUSTPOSITIF } from "../sources/config.ts";
 import { banner, button, el, icon, leave, reasons, steps, wrongResult, wrongResultLabel } from "../ui/dom.ts";
 import { tabKey, type Report } from "../ui/report.ts";
 
@@ -32,7 +32,7 @@ function detail(r: Report) {
       row(!r.official, r.official ? `Mirip alamat resmi ${r.official.name}` : "Tidak meniru alamat situs resmi"),
       r.ojk === "terdaftar" && row(true, `Terdaftar OJK (data per ${r.ojkDate})`),
       r.ojk === "belum-dimuat" && row(null, "Daftar OJK belum dimuat. Cek sendiri di ojk.go.id"),
-      source("TrustPositif Komdigi", s.trustpositif), source("OpenPhish", s.openphish),
+      TRUSTPOSITIF && source("TrustPositif Komdigi", s.trustpositif), !STORE && source("OpenPhish", s.openphish),
       source("Google Safe Browsing", s.safebrowsing), source("Google Web Risk", s.webrisk)),
     note(`${NAME} membantu, tapi bisa salah. Tetap cek sebelum transfer atau isi data.`),
   ], []);

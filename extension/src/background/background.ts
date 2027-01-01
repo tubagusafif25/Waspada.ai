@@ -6,7 +6,7 @@ import { evaluate, looksSuspicious, type Facts } from "../engine/flags.ts";
 import type { Brand, LenderList, PageFeatures, SourceResult } from "../engine/types.ts";
 import { parseSite } from "../engine/url.ts";
 import { decide, sortFlags } from "../engine/verdict.ts";
-import { getSettings, hasAccess, NAME, ORIGINS, STORE, TEST } from "../sources/config.ts";
+import { getSettings, hasAccess, NAME, ORIGINS, STORE, TEST, TRUSTPOSITIF } from "../sources/config.ts";
 import { safeBrowsing, sessionCache, webRisk } from "../sources/google.ts";
 import { openphish } from "../sources/openphish.ts";
 import { registered } from "../sources/rdap.ts";
@@ -93,7 +93,7 @@ async function check(tabId: number, url: string, page: PageFeatures): Promise<{ 
     return report;
   };
 
-  if (settings.trustpositif) facts.sources.trustpositif = await trustpositif(site);
+  if (TRUSTPOSITIF && settings.trustpositif) facts.sources.trustpositif = await trustpositif(site);
   let report = await publish(false);
 
   // Network checks, all at once. Each one is optional and a failure never blocks the others.

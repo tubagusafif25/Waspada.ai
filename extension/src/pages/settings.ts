@@ -1,4 +1,4 @@
-import { DEFAULTS, getSettings, NAME, ORIGINS, setSettings, STORE, type Settings } from "../sources/config.ts";
+import { DEFAULTS, getSettings, NAME, ORIGINS, setSettings, STORE, TRUSTPOSITIF, type Settings } from "../sources/config.ts";
 import { safeBrowsing, sessionCache, webRisk } from "../sources/google.ts";
 import { button, el } from "../ui/dom.ts";
 
@@ -32,7 +32,7 @@ async function draw() {
     toggle("auto", "Periksa situs otomatis", "Kalau dimatikan, tidak ada situs yang dibaca."),
     toggle("fullPage", "Peringatan layar penuh", "Disarankan tetap aktif."),
     el("h2", {}, "Sumber data"),
-    toggle("trustpositif", "TrustPositif (Komdigi)", "Dicek di komputermu. Tidak ada yang dikirim."),
+    TRUSTPOSITIF && toggle("trustpositif", "TrustPositif (Komdigi)", "Dicek di komputermu. Tidak ada yang dikirim."),
     !STORE && toggle("openphish", "OpenPhish", "Daftarnya diunduh tiap 12 jam. Hanya untuk pemakaian pribadi."),
     apiKey("safebrowsingKey", "Google Safe Browsing", "Untuk pemakaian nonkomersial. Setiap halaman yang kamu buka dicek ke Google dengan potongan sidik (hash), bukan alamatnya.", (k) => safeBrowsing("https://example.com/", k, { get: async () => undefined, set: sessionCache.set })),
     apiKey("webriskKey", "Google Web Risk", "Nama situs yang mencurigakan dikirim ke Google. Butuh akun Google Cloud dengan penagihan aktif, dan bisa berbayar.", (k) => webRisk("example.com", k, { get: async () => undefined, set: sessionCache.set })),

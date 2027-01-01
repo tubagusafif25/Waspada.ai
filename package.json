@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node tools/build.ts",
     "build:store": "node tools/build.ts --store",
+    "package": "npm run build:store && node tools/package.ts",
     "build:test": "node tools/build.ts --test",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/*.test.ts\"",

@@ -81,6 +81,7 @@ test("text rules", () => {
   assert.equal(match("personalTransfer", "kami tidak pernah meminta pembayaran melalui nomor rekening atas nama pribadi"), undefined);
   assert.ok(match("urgency", "Sisa 2 jam lagi!")); assert.ok(match("urgency", "Akun anda akan diblokir"));
   assert.ok(bigDiscount("Rp9.999.000 jadi Rp99.000")); assert.ok(bigDiscount("Rp 9.999.000\nRp 99.000"));
+  assert.equal(bigDiscount("Harga Emas Naik Rp 2.000 Jadi Rp 2.427.000 Per Gram"), undefined); assert.ok(bigDiscount("Rp99.000 Rp9.999.000"));
   assert.equal(bigDiscount("Rp330.000. KAOS OBLONG Rp30.000"), undefined);
   assert.equal(match("urgency", "Promo hanya hari ini! Klaim sekarang"), undefined); assert.ok(match("urgency", "Klaim hadiah kamu"));
   assert.ok(match("contact", "CONTACT US")); assert.equal(bigDiscount("Rp200.000 Rp150.000"), undefined); assert.equal(bigDiscount("Diskon 50%"), undefined);

@@ -1,16 +1,20 @@
-// node tools/build.ts [--store | --test]   →   dist/personal, dist/store or dist/test
+// node tools/build.ts [--store] [--test]   →   dist/personal, dist/store, dist/test or dist/test-store
+// --trustpositif puts Komdigi's list in the store build too. Only after they say we may reuse it.
+// --public drops "BETA" from the store name, for the public release.
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { build } from "esbuild";
 
 const store = process.argv.includes("--store");
 const test = process.argv.includes("--test");
-const out = `dist/${store ? "store" : test ? "test" : "personal"}`;
+const blocklist = !store || process.argv.includes("--trustpositif");
+const beta = store && !process.argv.includes("--public");
+const out = `dist/${[test && "test", store && "store"].filter(Boolean).join("-") || "personal"}`;
 const src = "extension/src";
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(`${out}/data`, { recursive: true });
-const common = { bundle: true, target: "chrome120", outdir: out, define: { __STORE__: String(store), __TEST__: String(test) }, logLevel: "warning" as const, charset: "utf8" as const, minifySyntax: true };
+const common = { bundle: true, target: "chrome120", outdir: out, define: { __STORE__: String(store), __TEST__: String(test), __TRUSTPOSITIF__: String(blocklist) }, logLevel: "warning" as const, charset: "utf8" as const, minifySyntax: true };
 await Promise.all([
   build({ ...common, format: "esm", entryPoints: { background: `${src}/background/background.ts`, popup: `${src}/popup/popup.ts`, warning: `${src}/pages/warning.ts`, onboarding: `${src}/pages/onboarding.ts`, settings: `${src}/pages/settings.ts` } }),
   build({ ...common, format: "iife", entryPoints: { content: `${src}/content/content.ts` } }),
@@ -26,12 +30,12 @@ cpSync(`${src}/ui/style.css`, `${out}/style.css`);
 cpSync("docs/privasi.html", `${out}/privasi.html`); // the same page the store listing links to
 cpSync("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", `${out}/inter.woff2`);
 cpSync("extension/icons", `${out}/icons`, { recursive: true });
-if (existsSync("extension/data/trustpositif/meta.json")) cpSync("extension/data/trustpositif", `${out}/data/trustpositif`, { recursive: true });
+if (blocklist && existsSync("extension/data/trustpositif/meta.json")) cpSync("extension/data/trustpositif", `${out}/data/trustpositif`, { recursive: true });
 if (test) await import("../tests/fixture-data.ts").then((m) => writeFileSync(`${out}/data/test.json`, JSON.stringify(m.testData())));
 
 const sites = ["http://*/*", "https://*/*"];
 writeFileSync(`${out}/manifest.json`, JSON.stringify({
-  manifest_version: 3, name: "JanganAsalKlik: Cek Situs Penipuan", short_name: "JanganAsalKlik", version, minimum_chrome_version: "120",
+  manifest_version: 3, name: `JanganAsalKlik: Cek Situs Penipuan${beta ? " BETA" : ""}`, short_name: "JanganAsalKlik", version, minimum_chrome_version: "120",
   description: "Cek apakah sebuah situs punya tanda penipuan sebelum kamu bayar, login, atau membagikan data.",
   icons: { 16: "icons/logo-16.png", 32: "icons/logo-32.png", 48: "icons/logo-48.png", 128: "icons/logo-128.png" },
   action: { default_popup: "popup.html", default_icon: { 16: "icons/netral-16.png", 32: "icons/netral-32.png" } },

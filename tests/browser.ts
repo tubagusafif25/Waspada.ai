@@ -7,7 +7,9 @@ import puppeteer, { type Page } from "puppeteer-core";
 import punycode from "punycode/punycode.js";
 import { sites } from "../fixtures/sites.ts";
 
-const shots = "dist/screens"; mkdirSync(shots, { recursive: true });
+// "store" tests the store variant, without TrustPositif and OpenPhish.
+const storeBuild = process.argv[2] === "store";
+const shots = storeBuild ? "dist/screens-store" : "dist/screens"; mkdirSync(shots, { recursive: true });
 // The fake bank address uses a Cyrillic letter; work out its real punycode form here.
 const fake = punycode.toASCII("bаnknusantara.co.id");
 const served: Record<string, string> = { ...sites, [fake]: sites["bank-palsu"]! };
@@ -21,7 +23,7 @@ const step = async (name: string, f: () => Promise<void>) => { try { await f(); 
 const until = async <T>(f: () => Promise<T | undefined | false | null>, what: string): Promise<T> => { for (let i = 0; i < 80; i++) { const v = await f().catch(() => null); if (v) return v; await new Promise((r) => setTimeout(r, 125)); } throw new Error("Timed out: " + what); };
 
 try {
-  const { id } = await browser.installExtension(resolve("dist/test"));
+  const { id } = await browser.installExtension(resolve(storeBuild ? "dist/test-store" : "dist/test"));
   const worker = (await (await browser.waitForTarget((t) => t.type() === "service_worker" && t.url().includes(id), { timeout: 8000 })).worker())!;
   const base = `chrome-extension://${id}/`;
   const report = (host: string) => worker.evaluate(async (h) => (Object.values(await chrome.storage.session.get(null)) as { url?: string; done?: boolean }[]).find((v) => v?.url?.includes(h + ":")), host) as Promise<any>;

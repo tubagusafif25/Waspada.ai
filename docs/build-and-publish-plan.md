@@ -118,7 +118,20 @@ These are my proposals, not industry standards.
 - About 130 more sites couldn't be checked: they refuse automated browsers or are down. Most big banks are among them, so open those by hand.
 - Repeat it with `npm run build:test`, then `node tests/real-sites.ts umum 1/2`, `umum 2/2`, `umkm`, `lender 1/2` and `lender 2/2` at the same time (about 100 seconds). Sites: `tests/real-sites.txt`.
 
+**Release checks, 1 Jan 2027.** Run `node tools/build.ts --store --test`, then `node tests/release.ts` (about 45 seconds, alone).
+
+- Speed: passed. Slowest local check 177 ms, over 65 checks on 7 large sites in two runs.
+- Network log: passed. Only the domain name left the computer, plus what the two Google checks send when a key is set. Nothing
+  typed, and no page path, was sent.
+- Login, payment and loan-comparison pages: 29 opened, 0 Bahaya after one fix. Cermati was wrongly marked Bahaya, so it is now on
+  the verified list. Other comparison sites that refuse automated browsers (CekAja, DuitPintar) are untested.
+- Real sites again: 323 opened, 0 Bahaya, 3 Hati-hati (k24klik.com, kopimart.id, furnitureku.com). 96 small shops opened this time, 4
+  short of the 100 target; the 28 Dec run opened 102.
+
 ## 5. Publishing
+
+**Upload files:** `npm run package` makes the ZIP in `dist/`. Listing text, Privacy tab answers, reviewer notes and screenshots are in
+`store/`. `node tools/store-shots.ts` remakes the screenshots. For the public release, build with `--public` to drop "BETA".
 
 ### 5.1 Account (once)
 

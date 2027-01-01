@@ -1,5 +1,6 @@
 declare const __STORE__: boolean;
 declare const __TEST__: boolean;
+declare const __TRUSTPOSITIF__: boolean;
 
 /** The product name, in one place. */
 export const NAME = "JanganAsalKlik";
@@ -12,6 +13,8 @@ export const CONTACT_EMAIL = "";
 /** Store build: OpenPhish allows personal use only, so it stays out until they give written permission. */
 export const STORE = __STORE__;
 export const TEST = __TEST__;
+/** Komdigi's list has no published terms, so the store build leaves it out until they answer. */
+export const TRUSTPOSITIF = __TRUSTPOSITIF__;
 
 export interface Settings {
   consentAt: string | null;
@@ -28,7 +31,7 @@ export const DEFAULTS: Settings = {
   consentAt: null,
   auto: true,
   fullPage: true,
-  trustpositif: true,
+  trustpositif: TRUSTPOSITIF,
   openphish: !STORE,
   safebrowsingKey: "",
   webriskKey: "",

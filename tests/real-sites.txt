@@ -59,6 +59,16 @@ kerajaangitar.com redmusikbali.com queen-music.com hamzahbatik.co.id keripik-lam
 
 # Gave no page in two runs on 28 Dec 2026: they refuse automated browsers or are down (amblefootwear.com is parked).
 # Not part of a normal run. Check these by hand in a normal browser.
+[login]
+# Login, payment and loan-comparison pages. They ask for sensitive data, so wrong warnings are most likely here.
+accounts.google.com github.com/login www.facebook.com/login www.instagram.com/accounts/login/ www.netflix.com/id/login www.paypal.com/signin
+accounts.spotify.com/id/login login.microsoftonline.com www.linkedin.com/login x.com/i/flow/login store.steampowered.com/login www.tokopedia.com/login
+shopee.co.id/buyer/login www.blibli.com/login www.bukalapak.com/login www.lazada.co.id www.tiket.com/login www.traveloka.com/id-id/login
+dashboard.midtrans.com/login dashboard.xendit.co/login dashboard.doku.com www.klikbca.com ibank.klikbca.com ib.bri.co.id ibank.bni.co.id
+www.cimbclicks.co.id ib.bankmandiri.co.id www.permatanet.com www.jenius.com cekrekening.id djponline.pajak.go.id sscasn.bkn.go.id
+daftar.bpjs-kesehatan.go.id www.cermati.com/pinjaman www.cermati.com/kredit-tanpa-agunan www.cekaja.com www.moneysmart.id www.lifepal.co.id
+www.cermati.com/app/gabung bibit.id ajaib.co.id www.pegadaian.co.id www.kai.id booking.kai.id www.pln.co.id member.id.seedbacklink.com/login
+
 [blocked]
 republika.co.id tribunnews.com tirto.id permatabank.com bankbsi.co.id jago.com bankmandiri.co.id dana.id manulife.co.id xendit.co
 tokopedia.com ajaib.co.id idx.co.id blibli.com uob.co.id klikindomaret.com pegipegi.com firstmedia.com kemdikbud.go.id bmkg.go.id

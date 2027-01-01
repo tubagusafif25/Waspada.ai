@@ -64,7 +64,9 @@ Check from top to bottom and stop at the first match.
 ### Flag 18: when a site counts as an unlicensed lender
 Talking about loans is not a flag. News, comparison sites, banks and multifinance companies all do it.
 
-1. Is the domain on the verified list? → **no flag**.
+1. Is the domain on the verified list? → **no flag**. Loan-comparison sites take applications without being lenders, so a
+   genuine one goes on that list once OJK's ITSK list names its operator (Cermati, 1 Jan 2027). Words like "agregator" on the
+   page itself don't count, because a scammer can copy them.
 2. Does the page itself take loan applications (a form asking for an amount or identity data, or an "Ajukan pinjaman" step
    on the same domain)? If not → **no flag**.
 3. Does the **domain** match a licensed lender? → show "Terdaftar OJK", **no flag**.
